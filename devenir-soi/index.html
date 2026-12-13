@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réviser : Devenir soi</title>
+<meta name="claude:search" content="Application de révision pour téléphone sur la séquence de français de seconde bac pro « Devenir soi : écritures autobiographiques ». L'élève y trouve l'essentiel en trois niveaux, des flashcards de notions, une frise, un extrait de Rousseau annoté, un quiz, une méthode d'écriture et un prof de révision à qui poser des questions. Une sorte de prof particulier ou de fiche de révision interactive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170c1f);--ink:light-dark(#1d1424,#f4eef8);--soft:light-dark(#6b5d75,#bcaec7);
+--plum:light-dark(#3b1f4e,#2a1538);--plum2:light-dark(#f3ecf7,#241430);--line:light-dark(#e3d8ea,#3a2648);
+--sun:#ffd23f;--ok:light-dark(#1f7a4d,#6fd39f);--ko:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.dys body,.dys{letter-spacing:.04em;word-spacing:.12em;line-height:1.8}
+
+/* hero */
+header{background:var(--plum);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+header p{color:#e8dcef;max-width:34em}
+.tag{display:inline-block;background:var(--sun);color:#1d1424;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}
+.prob{border-left:4px solid var(--sun);padding-left:14px;font-size:19px;color:#fff;font-style:italic}
+.hero-art{width:100%;max-width:440px;justify-self:center}
+.prog{display:flex;gap:10px;align-items:center;margin-top:18px;color:#e8dcef;font-size:15px}
+.prog .bar{flex:1;height:12px;background:#ffffff26;border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.hero-art{max-width:300px;order:-1}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 14px;border-radius:999px;font-size:15px}
+nav a[aria-current=true]{background:var(--plum);color:#fff}
+:root[data-theme=dark] nav a[aria-current=true]{background:var(--sun);color:#1d1424}
+section[hidden]{display:none}
+.lead{color:var(--soft);max-width:40em}
+
+/* essentiel */
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.lv button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.card{background:var(--plum2);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.say{background:none;border:2px solid var(--line);font-size:15px;min-height:40px;padding:6px 12px;margin-top:6px}
+.pacte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pacte div{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.pacte small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.eq{grid-column:1/-1;text-align:center;font-family:Archivo;font-weight:800;font-size:20px}
+.eq span{background:var(--sun);color:#1d1424;padding:2px 10px;border-radius:8px}
+
+/* frise */
+.frise{margin-top:28px}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev b{font-family:Archivo;font-size:22px;color:var(--plum)}
+:root[data-theme=dark] .ev b,.dk .ev b{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ev b{color:var(--sun)}}
+
+/* flashcards */
+.fc{display:grid;place-items:center;min-height:260px;background:var(--plum);color:#fff;border-radius:22px;padding:28px;text-align:center;border:0;width:100%;font-size:19px}
+.fc h3{font-size:clamp(26px,5vw,36px);margin:0}
+.fc .hint{font-size:14px;color:#d9c8e4;margin-top:14px}
+.fc.back{background:var(--sun);color:#1d1424}
+.fc.back .hint{color:#5a4a20}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.row .grow{flex:1}
+.ok{border-color:var(--ok);color:var(--ok)}.ko{border-color:var(--ko);color:var(--ko)}
+
+/* texte */
+.txt{font-size:18px;line-height:1.85;max-width:44em}
+.txt mark{background:color-mix(in srgb,var(--sun) 45%,transparent);color:inherit;border-radius:4px;cursor:pointer;padding:1px 2px;border-bottom:2px solid var(--sun)}
+.txt mark:focus-visible{outline:3px solid var(--plum)}
+.note{position:sticky;bottom:12px;background:var(--plum);color:#fff;border-radius:16px;padding:16px 18px;margin-top:16px;box-shadow:0 8px 24px #0004}
+.note b{color:var(--sun)}
+.src{font-size:14px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.qlist li{margin-bottom:10px}
+details{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+
+/* quiz */
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0}
+.qz .opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.qz .opt.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,transparent)}
+.expl{border-left:4px solid var(--sun);padding:6px 12px;margin-top:10px}
+.score{font-family:Archivo;font-weight:800;font-size:44px;color:var(--plum)}
+
+/* méthode */
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--plum2);border-radius:14px;padding:12px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff;font-family:Archivo;font-weight:800}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.cmp>div{border-radius:16px;padding:18px;border:2px solid var(--line)}
+.cmp .weak{border-color:var(--ko)}.cmp .strong{border-color:var(--ok)}
+.cmp blockquote{margin:8px 0 12px;font-style:italic}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;background:var(--plum2);border-radius:20px;padding:14px;min-height:340px;max-height:62vh;overflow-y:auto}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap}
+.msg.bot{background:var(--bg);border:2px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--plum);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{font-size:15px;border-radius:999px}
+form.ask{display:flex;gap:8px}
+form.ask input{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;font-size:16px}
+.btn-main{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:700}
+:root[data-theme=dark] .btn-main{background:var(--sun);border-color:var(--sun);color:#1d1424}
+.mode{font-size:14px;color:var(--soft);margin-top:8px}
+footer{background:var(--plum);color:#e8dcef;font-size:15px}
+footer a{color:var(--sun)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tools button{background:transparent;color:#fff;border-color:#ffffff55;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <span class="tag">2de bac pro · Français · Séquence 1</span>
+   <h1>Devenir soi : écrire sa propre vie</h1>
+   <p class="prob">Pourquoi et comment écrit-on sur soi&nbsp;?</p>
+   <p>Ton espace de révision&nbsp;: l'essentiel du cours, des cartes à retourner, le texte de Rousseau expliqué, un quiz, la méthode pour écrire un souvenir… et un prof qui répond à tes questions.</p>
+   <div class="prog"><span>Ta progression</span><span class="bar"><i id="pbar"></i></span><b id="ptxt">0 %</b></div>
+   <div class="tools">
+    <button id="dysBtn" aria-pressed="false">Lecture facilitée</button>
+   </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 400 340" role="img" aria-label="Un carnet ouvert : à gauche, l'enfant d'hier ; à droite, l'adulte qui écrit aujourd'hui">
+   <ellipse cx="200" cy="318" rx="170" ry="14" fill="#00000040"/>
+   <path d="M30 70 Q115 48 200 70 L200 300 Q115 278 30 300Z" fill="#fbf7ff"/>
+   <path d="M370 70 Q285 48 200 70 L200 300 Q285 278 370 300Z" fill="#ffffff"/>
+   <path d="M200 70 L200 300" stroke="#cdbbd9" stroke-width="3"/>
+   <path d="M370 70 Q285 48 200 70 L200 300 Q285 278 370 300Z" fill="none" stroke="#e3d6ec" stroke-width="2"/>
+   <g stroke="#e2d6ea" stroke-width="2">
+    <path d="M232 220 Q290 210 350 220"/><path d="M232 240 Q290 230 350 240"/><path d="M232 260 Q290 250 350 260"/>
+   </g>
+   <!-- enfant -->
+   <circle cx="115" cy="140" r="30" fill="#ffd23f"/>
+   <path d="M95 132 Q115 104 138 128 Q130 116 112 117 Q100 120 95 132Z" fill="#3b1f4e"/>
+   <circle cx="106" cy="142" r="3" fill="#3b1f4e"/><circle cx="124" cy="142" r="3" fill="#3b1f4e"/>
+   <path d="M107 154 Q115 159 123 154" stroke="#3b1f4e" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M80 230 Q80 178 115 176 Q150 178 150 230Z" fill="#3b1f4e"/>
+   <text x="115" y="262" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#3b1f4e">moi, avant</text>
+   <!-- adulte -->
+   <circle cx="285" cy="118" r="26" fill="#3b1f4e"/>
+   <path d="M262 196 Q262 150 285 148 Q308 150 308 196Z" fill="#3b1f4e"/>
+   <path d="M300 178 L338 206" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/>
+   <path d="M338 206 L344 212" stroke="#1d1424" stroke-width="4" stroke-linecap="round"/>
+   <text x="285" y="292" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#3b1f4e">moi, qui écris</text>
+   <path d="M160 96 Q200 60 245 96" fill="none" stroke="#ffd23f" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+   <path d="M152 92 l14 2 -8 11z" fill="#ffd23f"/>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Rubriques"><div class="scroll" id="tabs"></div></nav>
+
+<main>
+<section id="essentiel" class="band"><div class="wrap">
+ <h2>L'essentiel, à ton rythme</h2>
+ <p class="lead">Choisis ton niveau. Commence par 30 secondes, puis monte.</p>
+ <div class="lv" role="group" aria-label="Niveau de lecture">
+  <button data-lv="0" aria-pressed="true">En 30 secondes</button>
+  <button data-lv="1" aria-pressed="false">En 3 minutes</button>
+  <button data-lv="2" aria-pressed="false">En détail</button>
+ </div>
+ <div class="card" id="lvbox"></div>
+ <h3 style="margin-top:28px">Le pacte autobiographique en une image</h3>
+ <div class="pacte">
+  <div>L'auteur<small>la personne réelle, dont le nom est sur la couverture</small></div>
+  <div>Le narrateur<small>celui qui raconte, avec « je »</small></div>
+  <div>Le personnage<small>celui à qui il arrive l'histoire</small></div>
+  <div class="eq"><span>= la même personne</span></div>
+ </div>
+ <div class="frise">
+  <h3>Repères dans le temps</h3>
+  <div id="frise"></div>
+ </div>
+</div></section>
+
+<section id="cartes" class="band" hidden><div class="wrap" style="max-width:720px">
+ <h2>Les notions à connaître</h2>
+ <p class="lead">Touche la carte pour voir la définition. Dis ensuite honnêtement si tu savais&nbsp;: les cartes ratées reviennent plus souvent.</p>
+ <button class="fc" id="fc" aria-live="polite"></button>
+ <div class="row">
+  <button class="ko" id="fcKo">Je ne savais pas</button>
+  <button class="ok" id="fcOk">Je savais</button>
+  <span class="grow"></span>
+  <span id="fcCount" class="src"></span>
+ </div>
+</div></section>
+
+<section id="texte" class="band" hidden><div class="wrap">
+ <h2>Le texte clé : Rousseau et le peigne cassé</h2>
+ <p class="lead">Jean-Jacques Rousseau, <i>Les Confessions</i>, livre I (écrit vers 1765, publié en 1782). Il raconte une injustice vécue enfant. <b>Touche les passages surlignés</b> pour comprendre ce qu'il faut y voir.</p>
+ <div class="grid2">
+  <div>
+   <div class="txt" id="txt"></div>
+   <p class="src">Texte tiré de Wikisource (édition de 1889), orthographe modernisée. Les […] signalent des coupes.</p>
+   <div class="note" id="note" aria-live="polite"><b>Comment lire&nbsp;:</b> touche un passage surligné.</div>
+  </div>
+  <div>
+   <h3>Pour comprendre le début de l'œuvre</h3>
+   <p>Rousseau annonce son projet dès la première page&nbsp;:</p>
+   <p class="card"><i>« Je forme une entreprise qui n'eut jamais d'exemple, et dont l'exécution n'aura point d'imitateur. Je veux montrer à mes semblables un homme dans toute la vérité de la nature&nbsp;; et cet homme, ce sera moi. Moi seul. »</i></p>
+   <p>Il promet <b>la vérité</b> sur lui-même. C'est l'idée du pacte autobiographique, deux siècles avant que le mot existe.</p>
+   <h3 style="margin-top:22px">Questions type évaluation</h3>
+   <div id="tq"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="quiz" class="band" hidden><div class="wrap" style="max-width:760px">
+ <h2>Quiz : es-tu prêt·e ?</h2>
+ <p class="lead">10 questions. Chaque réponse est expliquée.</p>
+ <div class="qz" id="qz"></div>
+</div></section>
+
+<section id="methode" class="band" hidden><div class="wrap">
+ <h2>Méthode : raconter un souvenir marquant</h2>
+ <p class="lead">Sujet type&nbsp;: « Racontez un moment de votre vie où vous vous êtes senti(e) grandir. Vous expliquerez ce que ce moment a changé pour vous. » (15 à 20 lignes)</p>
+ <ol class="steps" id="steps"></ol>
+ <h3 style="margin-top:28px">Comparer deux réponses</h3>
+ <div class="cmp">
+  <div class="weak">
+   <h3>Réponse trop simple</h3>
+   <blockquote>« Quand j'avais 12 ans je suis parti en colo. C'était bien. J'ai fait plein d'activités et je me suis fait des amis. Après je suis rentré chez moi. Ça m'a fait grandir. »</blockquote>
+   <p><b>Pourquoi ça ne suffit pas&nbsp;:</b> les faits sont seulement listés. On ne voit ni lieu, ni moment précis, ni émotion. « Ça m'a fait grandir » est dit, mais jamais expliqué&nbsp;: le regard de l'adulte d'aujourd'hui manque.</p>
+  </div>
+  <div class="strong">
+   <h3>Réponse réussie</h3>
+   <blockquote>« J'avais douze ans et je n'avais jamais dormi loin de ma mère. Le premier soir de colonie, dans le dortoir qui sentait le savon, j'ai serré mon oreiller pour qu'on ne m'entende pas pleurer. Le troisième jour, c'est moi qui ai consolé un plus petit. Aujourd'hui, je comprends que ce jour-là, j'ai découvert que j'étais capable de rassurer quelqu'un d'autre, alors que je croyais n'avoir que des peurs. »</blockquote>
+   <p><b>Pourquoi c'est mieux&nbsp;:</b> un moment précis, des sensations (l'odeur, le geste), une évolution (pleurer, puis consoler), et surtout une dernière phrase au <b>présent</b> où l'adulte explique ce qu'il a compris. C'est le double regard.</p>
+  </div>
+ </div>
+ <p class="src" style="margin-top:12px">Ces deux textes sont des exemples écrits pour l'entraînement, pas des copies d'élèves.</p>
+ <h3 style="margin-top:28px">Ta grille de relecture</h3>
+ <div id="grid"></div>
+</div></section>
+
+<section id="prof" class="band" hidden><div class="wrap" style="max-width:820px">
+ <h2>Ton prof de révision</h2>
+ <p class="lead">Pose une question sur la séquence. Il ne fera pas ton devoir à ta place&nbsp;: il t'aide à trouver toi-même.</p>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="chips" id="chips"></div>
+ <form class="ask" id="ask">
+  <label for="q" style="position:absolute;left:-9999px">Ta question</label>
+  <input id="q" autocomplete="off" placeholder="Ex. : c'est quoi la différence entre autobiographie et journal intime ?">
+  <button class="btn-main" type="submit">Envoyer</button>
+ </form>
+ <p class="mode" id="mode">Mode hors ligne&nbsp;: le prof répond à partir du cours de la séquence.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p><b>Note pour l'enseignant&nbsp;:</b> exemple de séquence construit par Claude à partir du programme de seconde bac pro (objet d'étude «&nbsp;Devenir soi&nbsp;: écritures autobiographiques&nbsp;»). Les contenus sont à adapter à votre propre cours. Aucune donnée d'élève n'est envoyée&nbsp;: la progression reste sur le téléphone.</p>
+</div></footer>
+
+<script>
+{
+const S = (k, d) => { try { return JSON.parse(localStorage.getItem('ds1-' + k)) ?? d } catch { return d } };
+const W = (k, v) => { try { localStorage.setItem('ds1-' + k, JSON.stringify(v)) } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- progression ---------- */
+const done = S('done', {});
+function mark(k){ done[k] = 1; W('done', done); prog() }
+function prog(){ const n = ['essentiel','cartes','texte','quiz','methode','prof'].filter(k => done[k]).length; const p = Math.round(n / 6 * 100); $('pbar').style.width = p + '%'; $('ptxt').textContent = p + ' %' }
+prog();
+
+/* ---------- lecture facilitée + voix ---------- */
+const dysBtn = $('dysBtn');
+function setDys(on){ document.body.classList.toggle('dys', on); dysBtn.setAttribute('aria-pressed', on); W('dys', on) }
+setDys(S('dys', false));
+dysBtn.onclick = () => setDys(!document.body.classList.contains('dys'));
+function speak(t){ try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .95; s.speak(u) } catch {} }
+
+/* ---------- onglets ---------- */
+const tabs = [['essentiel','L’essentiel'],['cartes','Notions'],['texte','Texte clé'],['quiz','Quiz'],['methode','Méthode'],['prof','Pose ta question']];
+$('tabs').innerHTML = tabs.map(([id, l]) => `<a href="#${id}" data-t="${id}">${l}</a>`).join('');
+function route(){ const h = location.hash.slice(1); const cur = tabs.some(t => t[0] === h) ? h : 'essentiel';
+ tabs.forEach(([id]) => { $(id).hidden = id !== cur; document.querySelector(`[data-t="${id}"]`).setAttribute('aria-current', id === cur) }) }
+addEventListener('hashchange', route); route();
+
+/* ---------- essentiel ---------- */
+const levels = [
+`<p><b>Écrire sur soi</b>, c'est raconter sa propre vie, à la première personne («&nbsp;je&nbsp;»), pour <b>se souvenir</b>, <b>se comprendre</b> et parfois <b>témoigner</b>.</p><p>Dans une <b>autobiographie</b>, l'auteur, le narrateur et le personnage sont la même personne réelle, et l'auteur promet de dire la vérité&nbsp;: c'est le <b>pacte autobiographique</b>.</p>`,
+`<p><b>1. Un récit tourné vers le passé.</b> L'autobiographie raconte la vie de l'auteur, souvent depuis l'enfance. On parle de <b>récit rétrospectif</b>&nbsp;: un adulte regarde en arrière.</p>
+<p><b>2. Deux «&nbsp;je&nbsp;» dans le même texte.</b> Le «&nbsp;je&nbsp;» de l'enfant qui vit les événements (temps du passé&nbsp;: passé simple, imparfait) et le «&nbsp;je&nbsp;» de l'adulte qui écrit et commente (présent). C'est le <b>double regard</b>.</p>
+<p><b>3. Une promesse de vérité.</b> Mais la mémoire trie, oublie, embellit. L'auteur est <b>sincère</b>&nbsp;; il n'est pas forcément <b>exact</b>.</p>
+<p><b>4. Plusieurs formes.</b> Autobiographie, mémoires (la vie d'une personne liée à l'Histoire), journal intime (écrit au jour le jour), autoportrait, autofiction, récit en bande dessinée comme <i>Persepolis</i>.</p>
+<p><b>5. Pourquoi écrire sur soi&nbsp;?</b> Pour se comprendre, se justifier, garder une trace, témoigner, transmettre, guérir d'une blessure.</p>`,
+`<p><b>La définition de référence.</b> Le critique Philippe Lejeune (<i>Le Pacte autobiographique</i>, 1975) définit l'autobiographie comme un «&nbsp;récit rétrospectif en prose qu'une personne réelle fait de sa propre existence, lorsqu'elle met l'accent sur sa vie individuelle, en particulier sur l'histoire de sa personnalité&nbsp;».</p>
+<p><b>Repérer le pacte.</b> Le nom de l'auteur sur la couverture est le même que celui du narrateur. Souvent, une préface annonce le projet et promet la vérité (Rousseau, au début des <i>Confessions</i>).</p>
+<p><b>Repérer le double regard.</b> Cherche les phrases au présent qui interrompent le récit au passé&nbsp;: «&nbsp;Je sens en écrivant ceci que mon pouls s'élève encore&nbsp;» (Rousseau). L'adulte juge, explique, ressent encore.</p>
+<p><b>Les limites.</b> Mémoire sélective, reconstruction des dialogues, envie de se donner le beau rôle. Certains auteurs mélangent volontairement vrai et inventé&nbsp;: c'est l'<b>autofiction</b> (mot créé par Serge Doubrovsky en 1977).</p>
+<p><b>Ce qu'on attend de toi.</b> À l'écrit&nbsp;: lire un extrait et repérer les marques de l'écriture de soi (je, temps, regard de l'adulte, émotions, vocabulaire du souvenir). En écriture&nbsp;: raconter un souvenir précis et dire ce qu'il a changé en toi.</p>`];
+const lvbox = $('lvbox');
+function setLv(i){ lvbox.innerHTML = levels[i] + `<button class="say" id="say">Écouter ce passage</button>`; document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv == i)); $('say').onclick = () => speak(lvbox.innerText.replace('Écouter ce passage','')); if (i) mark('essentiel') }
+document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => setLv(+b.dataset.lv)); setLv(0);
+
+const frise = [['1580','Montaigne, <i>Essais</i>','«&nbsp;Je suis moi-même la matière de mon livre.&nbsp;» Il parle de lui pour comprendre l\'être humain.'],
+['1782','Rousseau, <i>Les Confessions</i>','Première grande autobiographie moderne&nbsp;: il raconte son enfance et ses fautes.'],
+['1848','Chateaubriand, <i>Mémoires d\'outre-tombe</i>','Des mémoires&nbsp;: sa vie croise la Révolution et l\'Empire.'],
+['1947','Anne Frank, <i>Journal</i>','Un journal intime, écrit caché pendant la Seconde Guerre mondiale. Un témoignage.'],
+['1975','Philippe Lejeune','Il définit le «&nbsp;pacte autobiographique&nbsp;».'],
+['2000','Marjane Satrapi, <i>Persepolis</i>','Une autobiographie en bande dessinée&nbsp;: grandir en Iran pendant la révolution.'],
+['2022','Annie Ernaux, prix Nobel','Elle écrit sa vie pour raconter aussi celle de sa classe sociale.']];
+$('frise').innerHTML = frise.map(([d,t,x]) => `<div class="ev"><b>${d}</b><div><b>${t}</b><br>${x}</div></div>`).join('');
+
+/* ---------- flashcards ---------- */
+const cards = [
+['Autobiographie','Récit qu\'une personne réelle fait de sa propre vie, en regardant vers le passé.'],
+['Pacte autobiographique','Auteur = narrateur = personnage. L\'auteur promet de dire la vérité sur lui.'],
+['Récit rétrospectif','Récit qui regarde en arrière&nbsp;: l\'adulte raconte ce qu\'il a vécu avant.'],
+['Double regard','Le «&nbsp;je&nbsp;» de l\'enfant qui vit (passé) et le «&nbsp;je&nbsp;» de l\'adulte qui écrit et commente (présent).'],
+['Mémoires','Récit de sa vie lié aux grands événements de l\'Histoire dont on a été témoin.'],
+['Journal intime','Écriture au jour le jour, datée, souvent pas destinée à être publiée.'],
+['Autoportrait','Texte (ou tableau) où l\'on se décrit soi-même&nbsp;: caractère, physique, goûts.'],
+['Autofiction','Récit qui mélange volontairement des faits vrais de sa vie et de l\'invention.'],
+['Roman autobiographique','Roman inspiré de la vie de l\'auteur, mais le héros porte un autre nom&nbsp;: pas de pacte.'],
+['Sincérité / exactitude','On peut être sincère (vouloir dire vrai) sans être exact&nbsp;: la mémoire oublie et transforme.'],
+['Temps du récit','Passé simple (actions) et imparfait (décor, habitudes) pour raconter le souvenir.'],
+['Présent d\'énonciation','Présent de l\'adulte au moment où il écrit&nbsp;: «&nbsp;aujourd\'hui je comprends que…&nbsp;»'],
+['Fonctions de l\'écriture de soi','Se souvenir, se comprendre, se justifier, témoigner, transmettre, se libérer.']];
+let score = S('fc', cards.map(() => 0)), fi = 0, flip = false;
+const fc = $('fc');
+function pick(){ const w = score.map(s => Math.max(1, 3 - s)); let r = Math.random() * w.reduce((a,b) => a+b), i = 0; while ((r -= w[i]) > 0) i++; return i === fi && cards.length > 1 ? (i + 1) % cards.length : i }
+function drawFc(){ const [a,b] = cards[fi]; fc.className = 'fc' + (flip ? ' back' : ''); fc.innerHTML = flip ? `<div><div>${b}</div><div class="hint">Touche pour revoir le mot</div></div>` : `<div><h3>${a}</h3><div class="hint">Touche pour voir la définition</div></div>`;
+ const known = score.filter(s => s >= 2).length; $('fcCount').textContent = `${known} / ${cards.length} maîtrisées` }
+fc.onclick = () => { flip = !flip; drawFc() };
+function next(ok){ score[fi] = ok ? Math.min(3, score[fi] + 1) : 0; W('fc', score); fi = pick(); flip = false; drawFc(); if (score.filter(s => s >= 2).length >= 8) mark('cartes') }
+$('fcOk').onclick = () => next(true); $('fcKo').onclick = () => next(false);
+fi = pick(); drawFc();
+
+/* ---------- texte annoté ---------- */
+const T = [
+['J\'étudiais un jour seul ma leçon dans la chambre contiguë à la cuisine.', 'Imparfait + «&nbsp;un jour&nbsp;»&nbsp;: Rousseau installe le décor d\'un <b>souvenir précis</b> d\'enfance. Le «&nbsp;je&nbsp;» est ici l\'enfant.'],
+[' La servante avait mis sécher à la plaque les peignes de mademoiselle Lambercier. Quand elle revint les prendre, il s\'en trouva un dont tout un côté de dents était brisé.', null],
+[' À qui s\'en prendre de ce dégât&nbsp;? personne autre que moi n\'était entré dans la chambre.', 'Question rhétorique&nbsp;: on entend le raisonnement des adultes. Tout accuse l\'enfant, ce qui prépare le sentiment d\'<b>injustice</b>.'],
+[' On m\'interroge&nbsp;: je nie d\'avoir touché le peigne.', 'Présent de narration&nbsp;: la scène devient vivante, comme si on y était. Phrases courtes = tension.'],
+[' M. et mademoiselle Lambercier se réunissent, m\'exhortent, me pressent, me menacent&nbsp;: je persiste avec opiniâtreté', 'Gradation (exhortent → pressent → menacent)&nbsp;: la pression monte. Face à eux, un enfant seul qui tient bon.'],
+[' […] Il y a maintenant près de cinquante ans de cette aventure,', 'Rupture&nbsp;! On passe à l\'<b>adulte qui écrit</b>. «&nbsp;Maintenant&nbsp;» marque le présent de l\'écriture&nbsp;: c\'est le <b>double regard</b>.'],
+[' et je n\'ai pas peur d\'être puni derechef pour le même fait&nbsp;: hé bien&nbsp;! je déclare à la face du ciel que j\'en étais innocent, que je n\'avais ni cassé ni touché le peigne', 'Serment solennel («&nbsp;à la face du ciel&nbsp;»)&nbsp;: Rousseau prend le lecteur à témoin. C\'est la promesse de vérité du <b>pacte autobiographique</b>. Il cherche aussi à se <b>justifier</b>.'],
+[', que je n\'avais pas approché de la plaque, et que je n\'y avais pas même songé.', null],
+[' […] Je sens en écrivant ceci que mon pouls s\'élève encore&nbsp;; ces moments me seront toujours présents, quand je vivrais cent mille ans.', 'L\'émotion est intacte des années après&nbsp;: «&nbsp;en écrivant ceci&nbsp;», au présent. Écrire, c\'est revivre. L\'hyperbole «&nbsp;cent mille ans&nbsp;» montre une blessure qui ne s\'efface pas.'],
+[' Ce premier sentiment de la violence et de l\'injustice est resté si profondément gravé dans mon âme', 'La leçon du souvenir&nbsp;: cet épisode a <b>construit sa personnalité</b>. C\'est la réponse à «&nbsp;devenir soi&nbsp;»&nbsp;: un événement d\'enfance explique l\'homme qu\'il est devenu.']];
+$('txt').innerHTML = T.map(([t,n],i) => n ? `<mark tabindex="0" role="button" data-n="${i}">${t}</mark>` : t).join('');
+const note = $('note');
+$('txt').addEventListener('click', e => { const m = e.target.closest('mark'); if (m) { note.innerHTML = T[m.dataset.n][1]; mark('texte') } });
+$('txt').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('mark')) { e.preventDefault(); e.target.click() } });
+const tq = [['Relevez deux marques qui montrent que le texte est autobiographique.','La première personne («&nbsp;je&nbsp;», «&nbsp;moi&nbsp;», «&nbsp;mon&nbsp;»)&nbsp;; un souvenir personnel daté de l\'enfance&nbsp;; le serment de vérité «&nbsp;je déclare à la face du ciel&nbsp;».'],
+['À quel moment entend-on l\'adulte qui écrit&nbsp;? Justifiez.','À partir de «&nbsp;Il y a maintenant près de cinquante ans&nbsp;»&nbsp;: «&nbsp;maintenant&nbsp;» et le présent («&nbsp;je déclare&nbsp;», «&nbsp;je sens en écrivant&nbsp;») montrent le moment de l\'écriture.'],
+['Quel sentiment domine&nbsp;? Pourquoi est-il important pour Rousseau&nbsp;?','L\'injustice. Elle l\'a marqué pour toujours («&nbsp;gravé dans mon âme&nbsp;»)&nbsp;: elle explique en partie l\'homme qu\'il est devenu.']];
+$('tq').innerHTML = tq.map(([q,r]) => `<details><summary>${q}</summary><p style="margin-top:8px">${r}</p></details>`).join('');
+
+/* ---------- quiz ---------- */
+const Q = [
+['Dans une autobiographie, qui sont l\'auteur, le narrateur et le personnage ?',['Trois personnes différentes','La même personne','L\'auteur et le narrateur seulement'],1,'C\'est le pacte autobiographique&nbsp;: auteur = narrateur = personnage.'],
+['Un journal intime s\'écrit…',['au jour le jour','longtemps après les faits','toujours pour être publié'],0,'Il est daté et écrit au fil des jours, souvent sans idée de publication.'],
+['«&nbsp;Aujourd\'hui, je comprends que…&nbsp;» : quel «&nbsp;je&nbsp;» parle ?',['L\'enfant','L\'adulte qui écrit','Un personnage inventé'],1,'Le présent et «&nbsp;aujourd\'hui&nbsp;» marquent le moment de l\'écriture&nbsp;: c\'est l\'adulte.'],
+['Quels temps servent surtout à raconter le souvenir ?',['Futur et conditionnel','Passé simple et imparfait','Présent seulement'],1,'Passé simple pour les actions, imparfait pour le décor et les habitudes.'],
+['Des mémoires racontent…',['uniquement des rêves','une vie liée aux grands événements de l\'Histoire','la vie d\'un personnage imaginaire'],1,'Ex.&nbsp;: Chateaubriand, témoin de la Révolution et de l\'Empire.'],
+['Un auteur peut être sincère sans être exact. Pourquoi ?',['Parce qu\'il ment exprès','Parce que la mémoire oublie et transforme','Parce que c\'est interdit de dire vrai'],1,'Il veut dire vrai (sincérité), mais ses souvenirs sont incomplets (exactitude).'],
+['L\'autofiction, c\'est…',['un récit qui mélange vrai et inventé sur sa propre vie','un récit de science-fiction','une biographie d\'une autre personne'],0,'Le mot a été créé par Serge Doubrovsky en 1977.'],
+['Dans l\'extrait de Rousseau, quel sentiment domine ?',['La joie','L\'injustice','L\'ennui'],1,'Il est puni pour un peigne qu\'il n\'a pas cassé&nbsp;: «&nbsp;ce premier sentiment de la violence et de l\'injustice&nbsp;».'],
+['<i>Persepolis</i> de Marjane Satrapi est…',['un roman policier','une autobiographie en bande dessinée','un journal de voyage'],1,'Elle raconte son enfance en Iran, en images.'],
+['Laquelle n\'est PAS une raison d\'écrire sur soi ?',['Se comprendre','Témoigner','Inventer un monde imaginaire'],2,'Inventer un monde, c\'est la fiction. L\'écriture de soi part du vécu.']];
+let qi = 0, good = 0;
+function drawQ(){ const qz = $('qz');
+ if (qi >= Q.length) { const best = Math.max(good, S('best', 0)); W('best', best); mark('quiz');
+  qz.innerHTML = `<div class="card"><div class="score">${good} / ${Q.length}</div><p>${good >= 8 ? 'Excellent, tu maîtrises la séquence.' : good >= 5 ? 'Bien. Revois les notions ratées dans l\'onglet Notions.' : 'Pas encore. Relis «&nbsp;L\'essentiel en 3 minutes&nbsp;» puis rejoue.'}</p><p class="src">Meilleur score&nbsp;: ${best} / ${Q.length}</p><button class="btn-main" id="again">Je rejoue</button></div>`;
+  $('again').onclick = () => { qi = 0; good = 0; drawQ() }; return }
+ const [q,o,a,x] = Q[qi];
+ qz.innerHTML = `<p class="src">Question ${qi+1} / ${Q.length}</p><h3>${q}</h3>` + o.map((t,i) => `<button class="opt" data-i="${i}">${t}</button>`).join('') + `<div id="fb"></div>`;
+ qz.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+  const i = +b.dataset.i; qz.querySelectorAll('.opt').forEach(c => { c.disabled = true; if (+c.dataset.i === a) c.classList.add('good') });
+  if (i === a) good++; else b.classList.add('bad');
+  $('fb').innerHTML = `<p class="expl"><b>${i === a ? 'Bravo&nbsp;!' : 'Pas tout à fait.'}</b> ${x}</p><button class="btn-main" id="nx">${qi + 1 < Q.length ? 'Question suivante' : 'Voir mon score'}</button>`;
+  $('nx').onclick = () => { qi++; drawQ() }; $('nx').focus() }) }
+drawQ();
+
+/* ---------- méthode ---------- */
+const steps = [['Choisis UN moment précis','Pas «&nbsp;mes vacances&nbsp;», mais «&nbsp;le premier soir de colo&nbsp;». Un lieu, un jour, une scène.'],
+['Plante le décor à l\'imparfait','Où, quand, avec qui&nbsp;? Ajoute un détail des sens&nbsp;: une odeur, un bruit, une couleur.'],
+['Raconte l\'action au passé simple ou au passé composé','Ce qui s\'est passé, dans l\'ordre. Des phrases courtes pour le moment fort.'],
+['Montre ce que tu ressentais','Ne dis pas seulement «&nbsp;j\'avais peur&nbsp;»&nbsp;: montre-le par un geste, une pensée.'],
+['Termine avec le regard d\'aujourd\'hui, au présent','«&nbsp;Aujourd\'hui, je comprends que…&nbsp;» Explique ce que ce moment a changé en toi. C\'est ce qui fait la note.']];
+$('steps').innerHTML = steps.map(([t,x]) => `<li><div><b>${t}</b><br>${x}</div></li>`).join('');
+const grid = ['J\'écris à la 1re personne','Je raconte un moment précis (lieu, moment)','J\'utilise l\'imparfait et le passé simple ou composé','Je montre au moins une émotion','J\'ai au moins un détail des sens','Ma fin explique ce que ce moment a changé, au présent','Je me suis relu·e (accords, ponctuation)'];
+const gs = S('grid', {});
+$('grid').innerHTML = grid.map((g,i) => `<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="g${i}" ${gs[i] ? 'checked' : ''} style="width:22px;height:22px"> ${g}</label>`).join('');
+$('grid').onchange = e => { gs[e.target.id.slice(1)] = e.target.checked; W('grid', gs); mark('methode') };
+
+/* ---------- prof ---------- */
+const chat = $('chat');
+function add(t, who){ const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = t; chat.append(d); chat.scrollTop = chat.scrollHeight; return d }
+const KB = [
+[['pacte'],'Le pacte autobiographique, c\'est une promesse faite au lecteur : l\'auteur, le narrateur et le personnage sont la même personne, et l\'auteur s\'engage à dire la vérité.\n\nÀ toi : dans l\'extrait de Rousseau, quelle phrase ressemble à cette promesse ?'],
+[['journal'],'Le journal intime s\'écrit au jour le jour, avec des dates, souvent sans penser à être lu. L\'autobiographie, elle, est écrite longtemps après, par un adulte qui regarde toute sa vie.\n\nTruc pour retenir : journal = « jour ».'],
+[['mémoire','memoire'],'Les mémoires racontent la vie de quelqu\'un qui a été témoin de grands événements historiques (ex. Chateaubriand). On y parle autant de l\'Histoire que de soi.'],
+[['autofiction'],'L\'autofiction mélange exprès du vrai et de l\'inventé à partir de sa propre vie. Le mot a été créé par Serge Doubrovsky en 1977.'],
+[['roman autobio'],'Dans un roman autobiographique, l\'auteur s\'inspire de sa vie, mais le héros a un autre nom. Il n\'y a donc pas de pacte : l\'auteur ne promet pas la vérité.'],
+[['double','regard','deux je','adulte','enfant'],'Dans un récit autobiographique, il y a deux « je » : l\'enfant qui vit la scène (temps du passé) et l\'adulte qui écrit et commente (présent).\n\nÀ toi : trouve dans le texte de Rousseau le mot qui montre qu\'on passe à l\'adulte. Indice : il est au tout début d\'une phrase, juste après la coupe […].'],
+[['temps','imparfait','passé simple','passe simple','conjug'],'Pour raconter ton souvenir : imparfait pour le décor et les habitudes (« il faisait nuit »), passé simple ou passé composé pour les actions (« je suis entré »). Et le présent à la fin pour dire ce que tu comprends aujourd\'hui.'],
+[['rousseau','peigne','confession'],'Rousseau raconte qu\'enfant, il a été puni pour un peigne cassé qu\'il n\'avait pas touché. Ce qui compte : le sentiment d\'injustice, qui l\'a marqué pour toujours, et les moments où l\'adulte intervient au présent.\n\nTu veux que je t\'interroge sur ce texte ? Écris « interroge-moi ».'],
+[['montaigne'],'Montaigne (Essais, 1580) écrit « Je suis moi-même la matière de mon livre ». Il parle de lui pour mieux comprendre l\'être humain en général.'],
+[['persepolis','satrapi'],'Persepolis, de Marjane Satrapi : une autobiographie en bande dessinée. Elle raconte son enfance en Iran pendant la révolution de 1979, puis son exil. Preuve que l\'écriture de soi peut aussi passer par l\'image.'],
+[['pourquoi','fonction','but','sert'],'On écrit sur soi pour : se souvenir, se comprendre, se justifier (comme Rousseau), témoigner (comme Anne Frank), transmettre, ou se libérer d\'un poids.\n\nÀ toi : laquelle de ces raisons te parle le plus, et pourquoi ?'],
+[['sincère','sincere','vérité','verite','exact','mentir'],'Sincère = vouloir dire vrai. Exact = dire exactement ce qui s\'est passé. Un auteur peut être sincère sans être exact, parce que la mémoire oublie, trie et transforme.'],
+[['écrire','ecrire','rédig','redig','souvenir','sujet'],'Pour réussir ton souvenir : 1) un moment précis, 2) le décor à l\'imparfait, 3) l\'action, 4) une émotion montrée, 5) une fin au présent : « aujourd\'hui je comprends que… ».\n\nColle-moi ta première phrase et je te dis comment l\'améliorer.'],
+[['autobiographie','autobio','définition','definition','c\'est quoi'],'L\'autobiographie, c\'est le récit qu\'une personne réelle fait de sa propre vie, en regardant vers son passé, souvent depuis l\'enfance. Le narrateur dit « je » et c\'est l\'auteur lui-même.']];
+const quizQ = Q.map(q => q);
+let waiting = null;
+function local(q){
+ const l = q.toLowerCase();
+ if (waiting) { const [qq,o,a,x] = waiting; waiting = null; const n = parseInt(l); const right = n - 1 === a || l.includes(o[a].replace(/<[^>]+>|&nbsp;/g,' ').toLowerCase().trim().slice(0,12));
+  return (right ? 'Bonne réponse ! ' : 'Pas tout à fait. La bonne réponse : ' + strip(o[a]) + '. ') + strip(x) + '\n\nÉcris « interroge-moi » pour une autre question.' }
+ if (/interroge|teste|question au hasard|quiz/.test(l)) { waiting = quizQ[Math.floor(Math.random() * quizQ.length)]; const [qq,o] = waiting; return strip(qq) + '\n' + o.map((t,i) => (i+1) + ') ' + strip(t)).join('\n') + '\n\nRéponds par le numéro.' }
+ if (/fais.*(devoir|rédaction|redaction)|écris.*à ma place|ecris.*a ma place/.test(l)) return 'Je ne vais pas l\'écrire à ta place, mais je t\'aide à le faire. Dis-moi quel souvenir tu as choisi en une phrase, et on construit ensemble.';
+ if (q.length > 140) return 'Merci pour ton texte. Vérifie ces points : 1) un moment précis ? 2) un décor à l\'imparfait ? 3) une émotion montrée par un geste ? 4) une fin au présent qui dit ce que tu as compris ?\n\nEn mode hors ligne, je ne peux pas lire ton texte en détail. Montre-le à ton prof en classe.';
+ for (const [keys, r] of KB) if (keys.some(k => l.includes(k))) return r;
+ return 'Je ne suis pas sûr de comprendre, et je préfère ne pas inventer. Essaie avec un mot du cours (pacte, journal, double regard, Rousseau, temps…), ou note ta question pour ton prof.';
+}
+function strip(s){ return s.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ') }
+const SYS = `Tu es un professeur de français bienveillant qui aide un élève de seconde bac pro (lycée professionnel, 15-16 ans) à réviser la séquence « Devenir soi : écritures autobiographiques ».
+Contenu de la séquence : autobiographie (définition de Lejeune), pacte autobiographique (auteur = narrateur = personnage, promesse de vérité), récit rétrospectif, double regard enfant/adulte, temps (passé simple, imparfait / présent d'énonciation), mémoires, journal intime, autoportrait, autofiction (Doubrovsky 1977), roman autobiographique, sincérité vs exactitude, fonctions de l'écriture de soi. Œuvres : Montaigne Essais 1580, Rousseau Les Confessions (épisode du peigne cassé, livre I), Chateaubriand, Anne Frank, Satrapi Persepolis, Annie Ernaux. Écrit attendu : raconter un souvenir marquant et dire ce qu'il a changé.
+Règles : réponds en français simple, phrases courtes, 4 à 8 lignes maximum, sans mise en forme Markdown. Reste sur la séquence ; sinon ramène gentiment au sujet. Ne rédige jamais le devoir à la place de l'élève : guide-le par des questions, des indices, des exemples courts. S'il envoie un texte, dis 2 points forts et 2 choses à améliorer, sans le réécrire entièrement. Termine souvent par une petite question pour le faire réfléchir. Si tu n'es pas sûr, dis-le et conseille de demander à son professeur. Ne demande jamais de nom ni d'information personnelle.`;
+let sample = null; const hist = [];
+async function ask(q){
+ add(q, 'me'); mark('prof');
+ if (!sample) { setTimeout(() => add(local(q), 'bot'), 350); return }
+ const d = add('…', 'bot'); hist.push({role:'user', content: q});
+ const conv = hist.slice(-10).map(m => (m.role === 'user' ? 'Élève : ' : 'Prof : ') + m.content).join('\n');
+ try { const r = await sample(SYS + '\n\nConversation :\n' + conv + '\n\nRéponds au dernier message de l\'élève.', { cache:false, modelTier:'quick', onText: ({text}) => { d.textContent = text; chat.scrollTop = chat.scrollHeight } });
+  d.textContent = r.text; hist.push({role:'assistant', content: r.text}) }
+ catch (e) { hist.pop(); d.textContent = local(q); if (e && e.code === 'not_granted') { sample = null; $('mode').textContent = 'Mode hors ligne : le prof répond à partir du cours de la séquence.' } }
+}
+add('Salut ! Je suis ton prof de révision pour la séquence « Devenir soi ». Pose-moi une question, ou touche un des boutons ci-dessous.', 'bot');
+const chips = ['C\'est quoi le pacte autobiographique ?','Journal intime ou autobiographie ?','Explique-moi le double regard','Interroge-moi','Aide-moi à écrire mon souvenir'];
+$('chips').innerHTML = chips.map(c => `<button type="button">${esc(c)}</button>`).join('');
+$('chips').onclick = e => { if (e.target.matches('button')) ask(e.target.textContent) };
+$('ask').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (!q) return; $('q').value = ''; ask(q) };
+window.claude?.use?.('sample').then(s => { if (s) { sample = s; $('mode').textContent = 'Prof connecté à Claude : il peut répondre à des questions libres et relire tes textes.' } }).catch(() => {});
+}
+</script>
+</body>
+</html>
