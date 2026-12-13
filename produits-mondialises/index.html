@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réviser : D&#x27;où viennent les produits que nous vendons ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--c:#1f3b5c;--a:#ffcf3f;--bg:#f6f3ec;--ink:#1d1d1f;--mut:#5d5a55;--card:#fff;--ok:#1f8a4c;--ko:#c0392b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+body.dys{font-size:19px;line-height:1.75;letter-spacing:.03em;word-spacing:.12em}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.15;margin:.2em 0 .4em}
+button{font:inherit;cursor:pointer}
+header.hero{background:var(--c);color:#fff;padding:18px 16px 14px}
+.hero .kick{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:1.65rem;margin:.25em 0}
+.hero .q{font-style:italic;opacity:.95}
+.hero .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pbar{flex:1;min-width:140px;height:10px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a);width:0;transition:width .4s}
+.chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:4px 10px;font-size:.85rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;overflow-x:auto;border-bottom:2px solid #e6e1d6;scrollbar-width:none}
+nav.tabs a{flex:0 0 auto;padding:12px 13px;text-decoration:none;color:var(--mut);font-weight:700;font-size:.92rem;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--c);border-color:var(--c)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 70px}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border-radius:14px;padding:14px 15px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{color:var(--c);font-size:1.1rem}
+.lvl{display:inline-block;background:var(--a);color:#222;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:4px}
+.big{font-size:1.05rem}
+.btn{background:var(--c);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--c);border:2px solid var(--c)}
+.btn.small{padding:6px 11px;font-size:.88rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notion{border-left:4px solid var(--a);padding:6px 10px;margin:8px 0;background:#fffbea;border-radius:0 8px 8px 0}
+.notion b{color:var(--c)}
+.notion .ex{color:var(--mut);font-size:.93rem}
+.tl{position:relative;margin:8px 0 0 10px;padding-left:18px;border-left:3px solid var(--c)}
+.tl div{position:relative;margin:0 0 12px}
+.tl div:before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--a);border:3px solid var(--c)}
+.tl b{font-family:Archivo,sans-serif;color:var(--c)}
+.pieges li{margin:4px 0}
+.fc{perspective:1000px;height:250px;margin:14px 0}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.12rem;overflow:auto}
+.fc .f{background:var(--c);color:#fff;font-family:Archivo,sans-serif;font-size:1.3rem}
+.fc .b{background:#fff;transform:rotateY(180deg);border:3px solid var(--c)}
+.muted{color:var(--mut);font-size:.9rem}
+.qz-top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.timer{height:12px;background:#e6e1d6;border-radius:9px;overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;background:var(--c);width:100%}
+.qz-q{background:#fff;border-radius:14px;padding:16px;font-size:1.15rem;font-weight:700;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.ans{border:0;border-radius:12px;color:#fff;padding:14px 10px;min-height:84px;font-weight:700;text-align:left;display:flex;gap:8px;align-items:center;font-size:.98rem}
+.ans svg{flex:0 0 22px}
+.a0{background:#d8334a}.a1{background:#2f6fd6}.a2{background:#c98a00}.a3{background:#2a9446}
+.ans.dim{opacity:.35}.ans.good{outline:5px solid #111;opacity:1}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:700}
+.fb.ok{background:#dff3e6;color:var(--ok)}.fb.ko{background:#fbe3e0;color:var(--ko)}
+.score{font-family:Archivo,sans-serif;font-size:2.4rem;color:var(--c);text-align:center}
+.film{background:#101820;color:#fff;border-radius:16px;overflow:hidden;position:relative}
+.film .scr{min-height:300px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.film .emo{font-size:3.4rem;animation:pop .6s ease}
+.film h3{color:var(--a);font-size:1.3rem;animation:up .6s ease}
+.film p{animation:up .9s ease;font-size:1.05rem}
+.film .bar{display:flex;gap:4px;padding:8px 12px;background:#0b1117}
+.film .bar i{flex:1;height:5px;border-radius:3px;background:#3a4652}.film .bar i.on{background:var(--a)}
+.film .ctl{display:flex;gap:8px;justify-content:center;padding:10px;background:#0b1117;flex-wrap:wrap}
+.film .ctl button{background:#25313d;color:#fff;border:0;border-radius:9px;padding:8px 13px}
+.film .qbox button{display:block;width:100%;margin:6px 0;background:#25313d;color:#fff;border:2px solid #3a4652;border-radius:10px;padding:10px;text-align:left}
+.film .qbox button.good{background:#1f8a4c;border-color:#1f8a4c}.film .qbox button.bad{background:#a83226;border-color:#a83226}
+.map{position:relative;background:#cfe3ef;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.map svg{display:block;width:100%;height:auto}
+@keyframes pop{0%{transform:scale(.2);opacity:0}80%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.weak{background:#fbe3e0;border-radius:10px;padding:10px 12px;margin:8px 0}
+.strong{background:#dff3e6;border-radius:10px;padding:10px 12px;margin:8px 0}
+.weak b{color:var(--ko)}.strong b{color:var(--ok)}
+ol.steps li{margin:6px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eee}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.chat{background:#fff;border-radius:14px;padding:10px;height:56vh;min-height:320px;overflow-y:auto;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;margin:6px 0;white-space:pre-line}
+.msg.bot{background:#eef2f7;border-bottom-left-radius:4px}
+.msg.me{background:var(--c);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{background:#fff;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:5px 11px;font-size:.88rem;font-weight:700}
+.inrow{display:flex;gap:8px;margin-top:8px}
+.inrow input{flex:1;font:inherit;padding:11px;border-radius:10px;border:2px solid #cfc8b8}
+.dl a{display:inline-block;margin:4px 8px 4px 0;color:var(--c);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kick" id="kick"></div>
+  <h1 id="titre"></h1>
+  <div class="q" id="pb"></div>
+  <div class="row"><div class="pbar"><i id="pbar"></i></div><span class="chip" id="ptxt">0 %</span>
+  <button class="chip" id="dys" aria-pressed="false">Lecture facilitée</button></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#essentiel" data-t="essentiel">📌 L'essentiel</a>
+  <a href="#cartes" data-t="cartes">🃏 Cartes</a>
+  <a href="#quiz" data-t="quiz">⚡ Quiz chrono</a>
+  <a href="#film" data-t="film">🎬 Film animé</a>
+  <a href="#methode" data-t="methode">✍️ L'évaluation</a>
+  <a href="#prof" data-t="prof">💬 Mon prof</a>
+</nav>
+<main>
+<section class="tab" id="t-essentiel"></section>
+<section class="tab" id="t-cartes"></section>
+<section class="tab" id="t-quiz"></section>
+<section class="tab" id="t-film"></section>
+<section class="tab" id="t-methode"></section>
+<section class="tab" id="t-prof"></section>
+</main>
+<footer>LP des Canuts · Vaulx-en-Velin · appli de révision gratuite, sans compte. Tes progrès restent sur ton téléphone.</footer>
+<script>
+const D={"slug": "produits-mondialises", "classe": "2de Bac Pro MRC", "niveau": "2de", "matiere": "Géographie", "sequence": "Séquence 1", "titre": "D'où viennent les produits que nous vendons ?", "question": "Comment les produits que nous vendons arrivent-ils jusqu'à nous ?", "couleur": "#0f5b6b", "accent": "#ffc94a", "examen": "bac", "evaluation": "Évaluation finale en 2 parties. <b>Partie 1<\/b> : questions courtes (définir FTN avec un exemple, citer des ports, expliquer pourquoi la mer). <b>Partie 2<\/b> : un dossier sur le trajet d'une paire de baskets : tableau des acteurs, schéma du trajet, puis un paragraphe de justification (/4).", "essentiel": [{"titre": "La mondialisation, c'est la mise en relation du monde", "texte": "La <b>mondialisation<\/b> est la mise en relation des différentes parties du monde par les échanges (marchandises, personnes, informations, argent). Sur les étiquettes de nos vêtements on lit : Bangladesh, Vietnam, Chine (Asie), Brésil, Turquie."}, {"titre": "On fabrique là où ça coûte moins cher", "texte": "Les entreprises <b>délocalisent<\/b> la fabrication dans des pays aux <b>salaires bas<\/b>, surtout en Asie. C'est possible parce que le transport par <b>conteneur<\/b> coûte très peu cher par objet. Exemple : « Designed in California, Assembled in China »."}, {"titre": "Un produit = une chaîne d'étapes sur plusieurs continents", "texte": "Un smartphone passe par <b>7 étapes sur 3 continents<\/b> : conception aux États-Unis, assemblage en Chine, départ du port de Shanghai, passage par le canal de Suez, arrivée au Havre ou à Marseille-Fos, entrepôt dans l'Est lyonnais, magasin. Ce sont les <b>FTN<\/b> qui organisent ce <b>monde en réseau<\/b> et gardent la plus grosse part de la valeur."}, {"titre": "La mer : l'autoroute de la mondialisation", "texte": "Plus de <b>80 %<\/b> des marchandises voyagent par la mer, dans des <b>conteneurs<\/b> (boîtes standard qui passent du bateau au train et au camion). Grands ports : <b>Shanghai<\/b>, <b>Rotterdam<\/b>, <b>Le Havre<\/b>, <b>Marseille-Fos<\/b>. Point faible : les passages étroits. En mars 2021, le canal de <b>Suez<\/b> a été bloqué <b>6 jours<\/b> par un porte-conteneurs : des retards partout dans le monde."}, {"titre": "Le dernier kilomètre : entrepôts et e-commerce", "texte": "Les produits sont stockés dans de grands <b>entrepôts<\/b> près des autoroutes (Est lyonnais). Avec l'<b>e-commerce<\/b>, un colis peut arriver en environ <b>37 heures<\/b>. Le <b>dernier kilomètre<\/b> (jusqu'au client) est le plus cher et le plus polluant. Avantages : choix, rapidité ; inconvénients : camions, emballages, emplois précaires. Cela crée des métiers : logistique, <b>relation client<\/b> (ton futur métier !)."}], "reperesTitre": "Le trajet d'une paire de baskets (le dossier de l'évaluation)", "reperes": [{"date": "Étape 1", "texte": "Conception à <b>Lyon<\/b> (design, marketing).", "k": ["conception", "lyon"]}, {"date": "Étape 2", "texte": "Fabrication au <b>Vietnam<\/b> ; les semelles viennent de <b>Chine<\/b>.", "k": ["vietnam", "fabrication", "semelle"]}, {"date": "Étape 3", "texte": "Départ du port de <b>Hô-Chi-Minh-Ville<\/b> en porte-conteneurs.", "k": ["ho chi minh", "depart"]}, {"date": "Étape 4", "texte": "Passage par le canal de <b>Suez<\/b> (Égypte).", "k": ["suez", "canal"]}, {"date": "Étape 5", "texte": "Arrivée au port de <b>Marseille-Fos<\/b>.", "k": ["marseille", "fos"]}, {"date": "Étape 6", "texte": "<b>Train<\/b> jusqu'à un <b>entrepôt de l'Est lyonnais<\/b> (stock de sécurité).", "k": ["entrepot", "train", "stock"]}, {"date": "Étape 7", "texte": "Vente en <b>magasin<\/b> ou en ligne, livraison au client.", "k": ["magasin", "vente", "livraison"]}], "notions": [{"mot": "Mondialisation", "def": "mise en relation des différentes parties du monde par les échanges.", "ex": "un tee-shirt fabriqué au Bangladesh et vendu à Lyon.", "k": ["mondialisation", "mondialise"]}, {"mot": "FTN (firme transnationale)", "def": "grande entreprise qui a son siège dans un pays et des filiales (usines, bureaux, magasins) dans plusieurs pays.", "ex": "Apple : conception en Californie, assemblage en Chine.", "k": ["ftn", "firme", "transnationale", "multinationale"]}, {"mot": "Délocalisation", "def": "déplacer une production vers un autre pays, souvent pour payer des salaires plus bas.", "ex": "des usines de vêtements installées au Bangladesh.", "k": ["delocalisation", "delocaliser"]}, {"mot": "Conteneur", "def": "grande boîte métallique de taille standard qui passe du bateau au train et au camion sans être ouverte.", "ex": "les baskets voyagent en conteneur de Hô-Chi-Minh-Ville à Marseille-Fos.", "k": ["conteneur", "container"]}, {"mot": "Porte-conteneurs", "def": "navire géant qui transporte des milliers de conteneurs.", "ex": "l'Ever Given, qui a bloqué le canal de Suez en mars 2021.", "k": ["porte conteneur", "bateau", "navire"]}, {"mot": "Port (hub)", "def": "porte d'entrée des marchandises, relié aux routes, voies ferrées et fleuves de l'arrière-pays.", "ex": "Shanghai (1er port du monde), Rotterdam, Le Havre, Marseille-Fos.", "k": ["port", "shanghai", "rotterdam", "le havre", "hub"]}, {"mot": "Logistique", "def": "organisation du transport, du stockage et de la livraison des marchandises.", "ex": "un entrepôt de l'Est lyonnais.", "k": ["logistique", "entrepot", "stockage"]}, {"mot": "Stock de sécurité", "def": "réserve de produits gardée en entrepôt pour continuer à vendre même en cas de retard de livraison.", "ex": "utile quand le canal de Suez a été bloqué en 2021.", "k": ["stock de securite", "stock", "reserve"]}, {"mot": "Dernier kilomètre", "def": "la dernière étape de la livraison, de l'entrepôt jusqu'au client.", "ex": "le livreur qui apporte un colis commandé en ligne.", "k": ["dernier kilometre", "livraison", "livreur"]}, {"mot": "E-commerce", "def": "commerce en ligne : on achète sur internet et on se fait livrer.", "ex": "une commande livrée en environ 37 heures.", "k": ["e commerce", "ecommerce", "en ligne", "internet", "amazon"]}], "citations": [{"c": "« Designed in California, Assembled in China »", "s": "Inscription au dos d'un smartphone : conçu aux États-Unis, assemblé en Chine. Preuve de la division du travail entre pays."}, {"c": "Plus de 80 % des marchandises voyagent par la mer", "s": "Chiffre à citer pour justifier l'importance des ports et des conteneurs."}, {"c": "Mars 2021 : Suez bloqué 6 jours", "s": "Preuve que le réseau est fragile : un seul bateau bloqué crée des retards dans le monde entier."}], "citationsTitre": "Les preuves à citer", "pieges": ["Confondre <b>FTN<\/b> et simple entreprise : une FTN a des filiales dans <b>plusieurs pays<\/b>.", "Dire que le produit vient « de Chine » sans parler des autres étapes : il faut montrer la <b>chaîne<\/b> (conception, fabrication, transport, stockage, vente).", "Oublier l'<b>exemple précis<\/b> dans une définition (ex. : Apple, les baskets, Marseille-Fos).", "Écrire « par avion » : l'essentiel des marchandises voyage <b>par la mer<\/b>.", "Dans le schéma : oublier la <b>légende<\/b> ou le <b>titre<\/b>."], "cartes": [{"q": "Pourquoi fabrique-t-on en Asie ?", "r": "Parce que les salaires y sont bas et que le transport par conteneur coûte très peu cher par objet."}, {"q": "Cite 4 grands ports", "r": "Shanghai, Rotterdam, Le Havre, Marseille-Fos."}, {"q": "Quel passage a été bloqué en mars 2021 ?", "r": "Le canal de Suez, pendant 6 jours."}, {"q": "Les 4 familles d'acteurs du tableau", "r": "Produire · Transporter et stocker · Vendre et acheter · Fixer les règles (Union européenne)."}, {"q": "Où se trouvent les grands entrepôts près de chez nous ?", "r": "Dans l'Est lyonnais, près des autoroutes."}], "quiz": [{"q": "La mondialisation, c'est…", "c": ["la mise en relation du monde par les échanges", "la fabrication de tout en France", "le commerce entre deux villes", "la fin des frontières"], "a": 0, "e": "Définition à savoir par cœur, avec un exemple."}, {"q": "Que veut dire FTN ?", "c": ["Firme transnationale", "Fabrication totale nationale", "Fret transport naval", "Filiale très nouvelle"], "a": 0, "e": "Une FTN a son siège dans un pays et des filiales dans plusieurs pays."}, {"q": "Quelle part des marchandises voyage par la mer ?", "c": ["Plus de 80 %", "Environ 10 %", "La moitié", "Moins de 30 %"], "a": 0, "e": "La mer est l'autoroute de la mondialisation."}, {"q": "Quel est le 1er port du monde ?", "c": ["Shanghai", "Marseille-Fos", "Le Havre", "New York"], "a": 0, "e": "Shanghai, en Chine."}, {"q": "Pourquoi les entreprises délocalisent-elles en Asie ?", "c": ["Les salaires sont plus bas", "Il fait plus chaud", "Les clients sont là-bas", "C'est obligatoire"], "a": 0, "e": "Les coûts de production sont plus faibles."}, {"q": "Un conteneur, c'est…", "c": ["une boîte standard qui passe du bateau au train", "un entrepôt géant", "un camion de livraison", "un magasin en ligne"], "a": 0, "e": "Sa taille standard permet de changer de transport sans l'ouvrir."}, {"q": "En mars 2021, le canal de Suez a été bloqué pendant…", "c": ["6 jours", "6 heures", "6 mois", "1 an"], "a": 0, "e": "Un porte-conteneurs (l'Ever Given) s'était mis en travers."}, {"q": "Où sont conçues les baskets du dossier ?", "c": ["À Lyon", "Au Vietnam", "En Chine", "À Marseille"], "a": 0, "e": "Conception à Lyon, fabrication au Vietnam."}, {"q": "D'où viennent les semelles des baskets ?", "c": ["De Chine", "De Lyon", "Du Brésil", "De Turquie"], "a": 0, "e": "Les pièces viennent de plusieurs pays."}, {"q": "Par quel port les baskets arrivent-elles en France ?", "c": ["Marseille-Fos", "Le Havre", "Rotterdam", "Bordeaux"], "a": 0, "e": "Puis train jusqu'à l'Est lyonnais."}, {"q": "Un stock de sécurité sert à…", "c": ["vendre même en cas de retard", "cacher des produits", "payer moins d'impôts", "fabriquer plus vite"], "a": 0, "e": "Il protège des ruptures, par exemple si Suez est bloqué."}, {"q": "Le « dernier kilomètre », c'est…", "c": ["la livraison jusqu'au client", "la fin d'un marathon", "l'entrée au port", "la sortie de l'usine"], "a": 0, "e": "C'est l'étape la plus chère et la plus polluante."}, {"q": "« Designed in California, Assembled in China » montre…", "c": ["la division du travail entre pays", "que tout est fait en Chine", "que tout est fait aux États-Unis", "un produit de luxe"], "a": 0, "e": "Conception aux États-Unis, assemblage en Chine."}, {"q": "Quel acteur fixe les règles du commerce pour la France ?", "c": ["L'Union européenne", "Le transporteur", "Le client", "Le livreur"], "a": 0, "e": "4e colonne du tableau des acteurs."}, {"q": "Un inconvénient de l'e-commerce ?", "c": ["Plus de camions et d'emballages", "Moins de choix", "Livraison plus lente", "Prix toujours plus chers"], "a": 0, "e": "Pollution, emballages, emplois parfois précaires."}, {"q": "Combien d'étapes et de continents pour le smartphone ?", "c": ["7 étapes, 3 continents", "2 étapes, 1 continent", "10 étapes, 5 continents", "4 étapes, 2 continents"], "a": 0, "e": "États-Unis, Asie, Europe."}], "carte": {"vb": [-12, -56, 128, 64], "points": [{"nom": "Lyon (conception)", "lon": 4.8, "lat": 45.8, "dx": 1.4, "dy": -4.6}, {"nom": "Hô-Chi-Minh-Ville (fabrication)", "lon": 106.7, "lat": 10.8, "dx": -1.5, "dy": 4, "anchor": "end", "col": "#2f6fd6"}, {"nom": "Canal de Suez", "lon": 32.5, "lat": 30, "dx": 1.5, "dy": -1.2, "via": [[103.8, 1.3], [80, 6], [52, 12.5], [43, 12.6]], "mode": "mer"}, {"nom": "Marseille-Fos", "lon": 4.9, "lat": 43.4, "dx": 1.4, "dy": 3.6, "via": [[25, 34]], "mode": "mer"}, {"nom": "Entrepôt Est lyonnais", "lon": 5.1, "lat": 45.8, "dx": 1.4, "dy": 0.4, "col": "#2a9446"}]}, "film": {"titre": "Le grand voyage d'une paire de baskets", "etapes": [{"emo": "👟", "titre": "Une paire de baskets dans un magasin de Lyon", "texte": "Tu l'achètes 90 euros. Mais d'où vient-elle vraiment ? Suivons son voyage autour du monde.", "pt": -1}, {"emo": "✏️", "titre": "Conception à Lyon", "texte": "Les designers et le marketing travaillent en France. C'est là que la marque gagne le plus d'argent : la conception et la vente rapportent plus que la fabrication.", "pt": 0}, {"emo": "🏭", "titre": "Fabrication au Vietnam", "texte": "La marque fait fabriquer au Vietnam, où les salaires sont bas : c'est une délocalisation. Les semelles, elles, viennent de Chine.", "pt": 1}, {"qcm": {"q": "Pourquoi fabriquer au Vietnam plutôt qu'en France ?", "c": ["Les salaires y sont plus bas", "Les Vietnamiens portent plus de baskets", "La loi l'oblige"], "a": 0, "e": "Les entreprises cherchent des coûts de production faibles."}}, {"emo": "🚢", "titre": "En mer, dans un conteneur", "texte": "Au port de Hô-Chi-Minh-Ville, les baskets sont chargées dans un conteneur, une boîte standard. Plus de 80 % des marchandises du monde voyagent ainsi par la mer.", "pt": 1}, {"emo": "⚠️", "titre": "Le canal de Suez, un passage fragile", "texte": "Le bateau passe par le canal de Suez, en Égypte. En mars 2021, un porte-conteneurs l'a bloqué pendant 6 jours : des retards partout dans le monde !", "pt": 2}, {"qcm": {"q": "Que fait l'entreprise pour ne pas manquer de baskets si Suez est bloqué ?", "c": ["Elle garde un stock de sécurité", "Elle ferme le magasin", "Elle prend l'avion pour tout"], "a": 0, "e": "Le stock de sécurité, gardé en entrepôt, permet de continuer à vendre."}}, {"emo": "⚓", "titre": "Arrivée à Marseille-Fos", "texte": "Environ un mois après le départ, le conteneur arrive au port de Marseille-Fos. Il passe directement du bateau au train, sans être ouvert.", "pt": 3}, {"emo": "📦", "titre": "L'entrepôt de l'Est lyonnais", "texte": "Le train amène le conteneur dans un grand entrepôt près des autoroutes. On y stocke, on prépare les commandes des magasins et des clients en ligne.", "pt": 4}, {"emo": "🛵", "titre": "Le dernier kilomètre", "texte": "En magasin ou livrées chez toi : c'est le dernier kilomètre, l'étape la plus chère et la plus polluante. Et derrière, des métiers : vendeur, logisticien, conseiller en relation client.", "pt": 4}, {"qcm": {"q": "Qui organise toute cette chaîne entre plusieurs pays ?", "c": ["Une FTN, une firme transnationale", "Le client", "Le port de Marseille"], "a": 0, "e": "La FTN organise le réseau et garde la plus grosse part de la valeur."}}, {"emo": "🌍", "titre": "Conclusion", "texte": "Une simple paire de baskets relie l'Europe et l'Asie : c'est ça, la mondialisation. Un monde en réseau, organisé par des FTN, grâce à la mer et aux conteneurs.", "pt": 4}]}, "methode": {"titre": "Réussir l'évaluation : le dossier des baskets", "sujet": "À partir du dossier, montrez que le trajet de cette paire de baskets est un exemple de mondialisation. (paragraphe, /4)", "etapes": ["Je lis <b>la consigne<\/b> et j'entoure les mots importants (montrez, mondialisation).", "Je relève dans le dossier les <b>lieux<\/b> (Lyon, Vietnam, Chine, Hô-Chi-Minh-Ville, Suez, Marseille-Fos, Est lyonnais).", "Je remplis le <b>tableau des acteurs<\/b> : produire / transporter-stocker / vendre-acheter / fixer les règles.", "Je fais le <b>schéma<\/b> du trajet : des flèches dans l'ordre, une légende, un titre.", "J'écris le <b>paragraphe<\/b> : une phrase d'introduction, les étapes avec les lieux, un mot de vocabulaire par étape (délocalisation, conteneur, port, entrepôt), une conclusion."], "faible": "Les baskets viennent du Vietnam et elles prennent le bateau. C'est la mondialisation.", "pourquoiFaible": "Pas d'étapes complètes, pas de lieux précis, pas de vocabulaire (FTN, conteneur, port), pas d'explication.", "fort": "Le trajet de ces baskets est un bon exemple de mondialisation, car il relie plusieurs continents. Elles sont conçues à Lyon, puis fabriquées au Vietnam, où les salaires sont plus bas : c'est une délocalisation. Les semelles viennent de Chine. Elles partent du port de Hô-Chi-Minh-Ville dans un conteneur, passent par le canal de Suez et arrivent au port de Marseille-Fos. Le train les amène ensuite dans un entrepôt de l'Est lyonnais, où un stock de sécurité est gardé, avant la vente en magasin. Ce trajet est organisé par une firme transnationale qui met en réseau l'Europe et l'Asie.", "bareme": "Partie 1 : définition + exemple, ports, rôle de la mer. Partie 2 : tableau des acteurs, schéma (flèches, légende, titre), justification /4 : étapes dans l'ordre avec les lieux, vocabulaire juste, explication du « pourquoi »."}, "checklist": ["Je sais définir mondialisation, FTN, délocalisation, conteneur, avec un exemple.", "Je sais citer 4 ports : Shanghai, Rotterdam, Le Havre, Marseille-Fos.", "Je sais expliquer pourquoi plus de 80 % des marchandises passent par la mer.", "Je connais les 7 étapes du trajet des baskets, dans l'ordre.", "Je sais classer les acteurs dans les 4 colonnes du tableau.", "Je sais faire un schéma avec flèches, légende et titre.", "Je sais expliquer ce qu'est un stock de sécurité et le dernier kilomètre."], "kb": [{"k": ["pourquoi la mer", "mer", "maritime", "bateau", "80"], "r": "🚢 Plus de 80 % des marchandises voyagent par la mer car un porte-conteneurs transporte des milliers de conteneurs d'un coup : le coût par objet est très faible."}, {"k": ["suez", "ever given", "2021", "bloque"], "r": "⚠️ En mars 2021, le porte-conteneurs Ever Given a bloqué le canal de Suez pendant 6 jours. Preuve que le réseau mondial est fragile : retards et ruptures de stock partout."}, {"k": ["acteur", "tableau", "colonne"], "r": "🧩 Le tableau des acteurs a 4 colonnes :\n• Produire : la marque (FTN), les usines du Vietnam et de Chine.\n• Transporter et stocker : armateurs, ports, train, entrepôt de l'Est lyonnais.\n• Vendre et acheter : magasins, site en ligne, clients.\n• Fixer les règles : l'Union européenne (douanes, normes)."}, {"k": ["schema", "croquis", "legende", "fleche"], "r": "✏️ Un bon schéma : des lieux placés dans l'ordre, des flèches pour les trajets (bateau, train, camion), une légende qui explique les couleurs, et un titre (ex. : « Le trajet mondialisé d'une paire de baskets »)."}, {"k": ["smartphone", "telephone", "apple", "iphone", "californie"], "r": "📱 Le smartphone : 7 étapes sur 3 continents. Conception aux États-Unis (« Designed in California »), assemblage en Chine, port de Shanghai, canal de Suez, Le Havre ou Marseille-Fos, entrepôt de l'Est lyonnais, magasin."}, {"k": ["etiquette", "made in", "bangladesh", "vetement", "turquie", "bresil"], "r": "🏷️ Sur les étiquettes de nos vêtements : Bangladesh, Vietnam, Chine, Brésil, Turquie. Beaucoup viennent d'Asie, où les salaires sont bas."}, {"k": ["37", "heure", "rapide", "colis"], "r": "📦 Avec l'e-commerce, un colis peut arriver en environ 37 heures, grâce aux entrepôts placés près des autoroutes."}, {"k": ["metier", "relation client", "emploi", "travail"], "r": "👩‍💼 La mondialisation crée des métiers : logistique, transport, vente, et la relation client (répondre aux clients sur les retards, les retours, les livraisons)."}, {"k": ["avantage", "inconvenient", "pollution"], "r": "⚖️ E-commerce : avantages = choix, prix, rapidité. Inconvénients = camions et pollution, emballages, magasins de centre-ville fragilisés, emplois parfois précaires."}], "suggestions": ["C'est quoi une FTN ?", "Pourquoi la mer ?", "Le tableau des acteurs"], "autotest": [{"q": "Définis « mondialisation » avec un exemple.", "r": "Mise en relation des parties du monde par les échanges. Ex. : baskets conçues à Lyon, fabriquées au Vietnam."}, {"q": "Cite 3 grands ports.", "r": "Shanghai, Rotterdam, Le Havre / Marseille-Fos."}, {"q": "Pourquoi fabrique-t-on en Asie ?", "r": "Salaires bas + transport en conteneur peu cher."}, {"q": "Que s'est-il passé à Suez en mars 2021 ?", "r": "Canal bloqué 6 jours par un porte-conteneurs : retards mondiaux."}, {"q": "À quoi sert un stock de sécurité ?", "r": "À continuer à vendre en cas de retard de livraison."}, {"q": "Qu'est-ce que le dernier kilomètre ?", "r": "La livraison de l'entrepôt au client."}]};
+const P=D.slug+'-';
+const S=k=>{try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}};
+const W=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+document.documentElement.style.setProperty('--c',D.couleur);
+document.documentElement.style.setProperty('--a',D.accent||'#ffcf3f');
+$('#kick').textContent=D.classe+' · '+D.matiere+' · '+D.sequence;
+$('#titre').textContent=D.titre;$('#pb').textContent='« '+D.question+' »';
+// ---- progression
+const STEPS=['essentiel','cartes','quiz','film','methode','prof'];
+function mark(k){const d=S('done')||{};if(!d[k]){d[k]=1;W('done',d)}prog()}
+function prog(){const d=S('done')||{};const n=STEPS.filter(k=>d[k]).length;const p=Math.round(100*n/STEPS.length);$('#pbar').style.width=p+'%';$('#ptxt').textContent=p+' %'}
+prog();
+// ---- dys
+function setDys(on){document.body.classList.toggle('dys',on);$('#dys').setAttribute('aria-pressed',on);W('dys',on)}
+$('#dys').onclick=()=>setDys(!document.body.classList.contains('dys'));setDys(!!S('dys'));
+// ---- voix
+let voix=null;
+function speak(t,end){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,''));u.lang='fr-FR';u.rate=.98;
+ if(!voix){voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}if(voix)u.voice=voix;if(end)u.onend=end;speechSynthesis.speak(u);return true}catch(e){return false}}
+try{speechSynthesis.onvoiceschanged=()=>{voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}}catch(e){}
+// ---- routing
+function route(){const t=(location.hash||'#essentiel').slice(1);const ok=STEPS.includes(t)?t:'essentiel';
+ document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+ok));
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok));
+ try{speechSynthesis.cancel()}catch(e){}if(ok!=='film')filmStop();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+// ================= ESSENTIEL
+(function(){let h='<div class="card"><span class="lvl">Ton évaluation</span><div>'+D.evaluation+'</div>'+
+ '<div class="dl muted" style="margin-top:8px">📄 <a href="'+D.slug+'-fiche.pdf" download>Fiche de révision (PDF)</a><a href="'+D.slug+'-fiche.docx" download>Fiche (Word)</a></div></div>';
+ h+='<h2>À retenir en '+D.essentiel.length+' points</h2>';
+ D.essentiel.forEach((b,i)=>{h+='<div class="card"><span class="lvl">'+(i+1)+'</span><h3>'+b.titre+'</h3><div>'+b.texte+'</div><div class="btns"><button class="btn alt small" data-say="'+i+'">🔊 Écouter</button></div></div>'});
+ h+='<h2>'+(D.reperesTitre||'Les repères')+'</h2><div class="card"><div class="tl">'+D.reperes.map(r=>'<div><b>'+r.date+'</b> — '+r.texte+'</div>').join('')+'</div></div>';
+ h+='<h2>Les mots à savoir définir</h2><div class="card">'+D.notions.map(n=>'<div class="notion"><b>'+n.mot+'</b> : '+n.def+(n.ex?'<div class="ex">Exemple : '+n.ex+'</div>':'')+'</div>').join('')+'</div>';
+ if(D.citations&&D.citations.length)h+='<h2>'+(D.citationsTitre||'Les citations-preuves')+'</h2><div class="card">'+D.citations.map(c=>'<div class="notion"><b>'+c.c+'</b><div class="ex">'+c.s+'</div></div>').join('')+'</div>';
+ h+='<h2>⚠️ Les pièges</h2><div class="card"><ul class="pieges">'+D.pieges.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>';
+ h+='<div class="btns"><button class="btn" id="essOk">J\'ai tout relu ✔</button><a class="btn alt" href="#cartes" style="text-decoration:none">Passer aux cartes →</a></div>';
+ $('#t-essentiel').innerHTML=h;
+ $('#t-essentiel').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const x=D.essentiel[+b.dataset.say];speak(x.titre+'. '+x.texte)}});
+ $('#essOk').onclick=()=>{mark('essentiel');$('#essOk').textContent='Bravo, c\'est noté ✔'};
+})();
+
+// ================= CARTES
+const CARDS=D.notions.map(n=>({q:n.mot,r:n.def+(n.ex?'<br><span class="muted">Ex. : '+n.ex+'</span>':'')})).concat(D.cartes||[]);
+(function(){const box=$('#t-cartes');let cur=0,seen=0;
+ function pick(){const w=S('w')||{};let tot=0;const ws=CARDS.map((c,i)=>{const v=(w[i]||2);tot+=v;return v});let r=Math.random()*tot;for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0&&i!==cur)return i}return (cur+1)%CARDS.length}
+ function show(){const c=CARDS[cur];box.querySelector('.fc').classList.remove('flip');box.querySelector('.f').innerHTML=c.q;box.querySelector('.b').innerHTML=c.r;box.querySelector('#fcn').textContent=(seen)+' cartes vues · '+CARDS.length+' dans le paquet'}
+ function rate(ok){const w=S('w')||{};w[cur]=Math.max(1,Math.min(6,(w[cur]||2)+(ok?-1:2)));W('w',w);seen++;if(seen>=8)mark('cartes');cur=pick();show()}
+ box.innerHTML='<h2>Cartes mémoire</h2><p class="muted">Lis la question, réponds dans ta tête, puis touche la carte pour la retourner. Les cartes que tu rates reviennent plus souvent.</p>'+
+ '<div class="fc"><div class="in"><div class="f"></div><div class="b"></div></div></div>'+
+ '<div class="btns"><button class="btn" id="fcOk" style="background:var(--ok)">Je savais 👍</button><button class="btn" id="fcKo" style="background:var(--ko)">À revoir 🔁</button><button class="btn alt" id="fcSay">🔊</button></div><p class="muted" id="fcn"></p>';
+ cur=Math.floor(Math.random()*CARDS.length);
+ box.querySelector('.fc').onclick=()=>box.querySelector('.fc').classList.toggle('flip');
+ $('#fcOk').onclick=()=>rate(true);$('#fcKo').onclick=()=>rate(false);
+ $('#fcSay').onclick=()=>{const c=CARDS[cur];speak(box.querySelector('.fc').classList.contains('flip')?c.r:c.q)};
+ show();})();
+
+// ================= QUIZ CHRONO
+const SH=['<svg viewBox="0 0 20 20"><polygon points="10,2 19,18 1,18" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><polygon points="10,1 19,10 10,19 1,10" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="#fff"/></svg>'];
+(function(){const box=$('#t-quiz');let L=[],i=0,pts=0,streak=0,errs=[],tm=null,t0=0,lim=20,locked=false;
+ function home(){const best=S('best')||0;box.innerHTML='<h2>⚡ Quiz chrono</h2><div class="card big">10 questions tirées au hasard parmi '+D.quiz.length+'. Plus tu réponds vite <b>et juste</b>, plus tu gagnes de points (1000 max par question). Une série de bonnes réponses donne un bonus.<p>🏆 Ton record : <b>'+best+'</b> points</p><button class="btn" id="qzGo">C\'est parti !</button></div>'+
+  '<p class="muted">En classe, ton prof peut lancer le même quiz sur grand écran.</p>';$('#qzGo').onclick=start}
+ function start(){L=shuffle(D.quiz).slice(0,10);i=0;pts=0;streak=0;errs=[];ask()}
+ function ask(){locked=false;const q=L[i];lim=q.t||20;const order=shuffle([0,1,2,3].slice(0,q.c.length));
+  box.innerHTML='<div class="qz-top"><span>Question '+(i+1)+'/'+L.length+'</span><span>'+pts+' pts'+(streak>1?' · 🔥'+streak:'')+'</span></div><div class="timer"><i id="tbar"></i></div><div class="qz-q">'+q.q+'</div><div class="grid4">'+
+  order.map((k,n)=>'<button class="ans a'+n+'" data-k="'+k+'">'+SH[n]+'<span>'+q.c[k]+'</span></button>').join('')+'</div><div id="qfb"></div>';
+  t0=Date.now();clearInterval(tm);tm=setInterval(()=>{const e=(Date.now()-t0)/1000;const b=$('#tbar');if(b)b.style.width=Math.max(0,100-100*e/lim)+'%';if(e>=lim){answer(-1)}},100);
+  box.querySelectorAll('.ans').forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+ function answer(k){if(locked)return;locked=true;clearInterval(tm);const q=L[i];const e=(Date.now()-t0)/1000;const ok=k===q.a;
+  box.querySelectorAll('.ans').forEach(b=>{const kk=+b.dataset.k;b.classList.add(kk===q.a?'good':'dim')});
+  let g=0;if(ok){streak++;g=Math.round(1000*(1-Math.min(e,lim)/lim/2))+(streak>=3?100:0);pts+=g}else{streak=0;errs.push(q)}
+  $('#qfb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'">'+(ok?'✔ Juste ! +'+g+' pts':(k<0?'⏱ Temps écoulé !':'✘ Raté.'))+'<div style="font-weight:400;color:#222;margin-top:4px">'+(q.e||'')+'</div></div><div class="btns"><button class="btn" id="qNext">'+(i+1<L.length?'Question suivante →':'Voir mon score')+'</button></div>';
+  $('#qNext').onclick=()=>{i++;i<L.length?ask():end()}}
+ function end(){const best=S('best')||0;if(pts>best)W('best',pts);mark('quiz');const n=L.length-errs.length;
+  box.innerHTML='<h2>Résultat</h2><div class="card"><div class="score">'+pts+' pts</div><p style="text-align:center">'+n+' bonnes réponses sur '+L.length+(pts>best?' · 🏆 Nouveau record !':'')+'</p></div>'+
+  (errs.length?'<h3>À revoir</h3>'+errs.map(q=>'<div class="card"><b>'+q.q+'</b><br>✔ '+q.c[q.a]+'<div class="muted">'+(q.e||'')+'</div></div>').join(''):'<div class="card">Aucune erreur, c\'est parfait 👏</div>')+
+  '<div class="btns"><button class="btn" id="qzR">Rejouer</button><a class="btn alt" href="#film" style="text-decoration:none">Voir le film animé →</a></div>';$('#qzR').onclick=start}
+ home();})();
+
+// ================= FILM ANIMÉ
+let filmT=null,filmPlay=false;
+function filmStop(){filmPlay=false;clearTimeout(filmT);try{speechSynthesis.cancel()}catch(e){}const b=document.getElementById('fPlay');if(b)b.textContent='▶ Lecture'}
+(function(){const F=D.film,box=$('#t-film');let k=0,answered={};
+ const M=D.carte;
+ function mapSvg(upto){if(!M)return'';const [x0,y0,w,h]=M.vb;
+  let s='<div class="map"><svg viewBox="'+x0+' '+y0+' '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#cfe3ef"/><image href="world-land.png" x="-180" y="-90" width="360" height="180" preserveAspectRatio="none"/>';
+  const pts=M.points;
+  for(let j=1;j<pts.length&&j<=upto;j++){const a=pts[j-1],b=pts[j];const path=(b.via||[]).concat([[b.lon,b.lat]]);let d='M'+a.lon+' '+(-a.lat);path.forEach(p=>d+=' L'+p[0]+' '+(-p[1]));
+   s+='<path d="'+d+'" fill="none" stroke="'+(b.col||'#c0392b')+'" stroke-width="'+(w/180)+'" stroke-dasharray="'+(b.mode==='mer'?w/90+' '+w/180:'none')+'" stroke-linecap="round"/>'}
+  pts.forEach((p,j)=>{if(j>upto)return;const on=j===upto;s+='<circle cx="'+p.lon+'" cy="'+(-p.lat)+'" r="'+(w/(on?70:110))+'" fill="'+(on?'#ffcf3f':'#1d1d1f')+'" stroke="#1d1d1f" stroke-width="'+(w/400)+'"/>';
+   s+='<text x="'+(p.lon+(p.dx||1.2)*w/100)+'" y="'+(-p.lat+(p.dy||0.8)*w/100)+'" font-size="'+(w/(on?34:44))+'" font-family="Archivo,sans-serif" font-weight="800" fill="#1d1d1f" '+(p.anchor?'text-anchor="'+p.anchor+'"':'')+' paint-order="stroke" stroke="#fff" stroke-width="'+(w/300)+'">'+p.nom+'</text>'});
+  return s+'</svg></div>'}
+ function lastPt(){for(let j=k;j>=0;j--){if(F.etapes[j].pt!==undefined)return F.etapes[j].pt}return -1}
+ function draw(){const st=F.etapes[k];
+  let h='<h2>🎬 '+F.titre+'</h2><p class="muted">Un film en '+F.etapes.length+' scènes, lu à voix haute. Il s\'arrête pour te poser des questions. Monte le son 🔊</p>'+mapSvg(lastPt())+'<div class="film"><div class="bar">'+F.etapes.map((x,j)=>'<i class="'+(j<=k?'on':'')+'"></i>').join('')+'</div><div class="scr" id="scr">';
+  if(st.qcm){const q=st.qcm;h+='<div class="emo">❓</div><h3>Pause question</h3><p>'+q.q+'</p><div class="qbox">'+q.c.map((c,j)=>'<button data-j="'+j+'">'+c+'</button>').join('')+'</div><div id="fq"></div>'}
+  else h+='<div class="emo">'+st.emo+'</div><h3>'+st.titre+'</h3><p>'+st.texte+'</p>';
+  h+='</div><div class="ctl"><button id="fPrev">⏮</button><button id="fPlay">'+(filmPlay?'⏸ Pause':'▶ Lecture')+'</button><button id="fNext">⏭</button></div></div>';
+  box.innerHTML=h;
+  $('#fPrev').onclick=()=>{filmStop();if(k>0){k--;draw()}};
+  $('#fNext').onclick=()=>{filmStop();next()};
+  $('#fPlay').onclick=()=>{if(filmPlay){filmStop()}else{filmPlay=true;$('#fPlay').textContent='⏸ Pause';play()}};
+  if(st.qcm)box.querySelectorAll('.qbox button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===st.qcm.a;box.querySelectorAll('.qbox button').forEach((x,n)=>{if(n===st.qcm.a)x.classList.add('good');else if(n===j)x.classList.add('bad')});
+   $('#fq').innerHTML='<p>'+(ok?'✔ Bien vu ! ':'✘ Non. ')+(st.qcm.e||'')+'</p><button class="btn small" id="fGo">Continuer ▶</button>';speak((ok?'Bien vu. ':'Non. ')+(st.qcm.e||''));
+   $('#fGo').onclick=()=>{filmPlay=true;next()}})}
+ function next(){if(k<F.etapes.length-1){k++;draw();if(filmPlay)play()}else{filmStop();mark('film');box.querySelector('#scr').innerHTML='<div class="emo">🎉</div><h3>Fin du film</h3><p>Tu peux le revoir ou passer à l\'évaluation.</p><div class="btns" style="justify-content:center"><button class="btn small" id="fRe">Revoir</button><a class="btn alt small" href="#methode" style="text-decoration:none">L\'évaluation →</a></div>';$('#fRe').onclick=()=>{k=0;draw()}}}
+ function play(){const st=F.etapes[k];clearTimeout(filmT);if(st.qcm){speak('Question. '+st.qcm.q);filmPlay=false;const b=$('#fPlay');if(b)b.textContent='▶ Lecture';return}
+  const said=speak(st.titre+'. '+st.texte,()=>{if(filmPlay)filmT=setTimeout(next,700)});
+  if(!said)filmT=setTimeout(()=>{if(filmPlay)next()},6500)}
+ draw();})();
+
+// ================= MÉTHODE
+(function(){const m=D.methode,box=$('#t-methode');const ck=S('ck')||{};
+ let h='<h2>✍️ '+m.titre+'</h2><div class="card"><span class="lvl">Le sujet type</span><div class="big">'+m.sujet+'</div></div>'+
+ '<div class="card"><h3>La méthode pas à pas</h3><ol class="steps">'+m.etapes.map(e=>'<li>'+e+'</li>').join('')+'</ol></div>'+
+ '<div class="card"><h3>Compare deux réponses</h3><div class="weak"><b>✘ Trop faible :</b> '+m.faible+'<div class="muted">'+m.pourquoiFaible+'</div></div><div class="strong"><b>✔ Réussie :</b> '+m.fort+'</div></div>'+
+ (m.bareme?'<div class="card"><h3>Comment c\'est noté</h3>'+m.bareme+'</div>':'')+
+ '<div class="card check"><h3>Avant l\'évaluation, je vérifie que…</h3>'+D.checklist.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'" '+(ck[i]?'checked':'')+'><span>'+c+'</span></label>').join('')+'<p class="muted" id="ckn"></p></div>';
+ box.innerHTML=h;
+ function cnt(){const c=S('ck')||{};const n=Object.values(c).filter(Boolean).length;$('#ckn').textContent=n+' / '+D.checklist.length+' coché(s)';if(n===D.checklist.length)mark('methode')}
+ box.querySelectorAll('.check input').forEach(x=>x.onchange=()=>{const c=S('ck')||{};c[x.dataset.i]=x.checked;W('ck',c);cnt()});cnt();})();
+
+// ================= CHATBOT
+(function(){const box=$('#t-prof');
+ const KB=[];
+ (D.kb||[]).forEach(x=>KB.push(x));
+ D.notions.forEach(n=>KB.push({k:[n.mot].concat(n.k||[]),r:'📌 '+n.mot+' : '+n.def+(n.ex?'\nExemple : '+n.ex:'')+'\n\nAu '+D.examen+', une définition = définition + exemple précis.'}));
+ D.reperes.forEach(r=>KB.push({k:[r.date].concat(r.k||[]),r:'📅 '+r.date+' : '+r.texte}));
+ KB.push({k:['methode','evaluation','examen','controle','bac','note','bareme','sujet','comment reussir'],r:'✍️ Pour l\'évaluation : '+D.methode.etapes.map((e,i)=>(i+1)+') '+e.replace(/<[^>]+>/g,'')).join('\n')+'\n\nVa voir l\'onglet « L\'évaluation » pour un exemple de bonne réponse.'});
+ KB.push({k:['resume','resumer','tout','essentiel','retenir','reviser'],r:'📌 L\'essentiel :\n'+D.essentiel.map((e,i)=>(i+1)+'. '+e.titre).join('\n')+'\n\nDemande-moi un de ces points, ou tape « interroge-moi ».'});
+ KB.push({k:['piege','erreur','attention'],r:'⚠️ Les pièges :\n• '+D.pieges.map(p=>p.replace(/<[^>]+>/g,'')).join('\n• ')});
+ KB.forEach(e=>e.nk=e.k.map(norm).filter(Boolean));
+ let qmode=null,qcount=0,qgood=0;const POOL=shuffle(D.quiz);let qi=0;
+ const HELLO='Salut ! Je suis ton prof de révision pour « '+D.titre+' ». Pose-moi une question (ex. : « c\'est quoi '+D.notions[0].mot.toLowerCase()+' ? »), ou tape « interroge-moi » et je te pose des questions.\nJe ne fais pas tes devoirs à ta place, mais je t\'aide à les réussir 😉';
+ box.innerHTML='<h2>💬 Mon prof de révision</h2><div class="chat" id="chat"></div><div class="chips" id="chips"></div><div class="inrow"><input id="cin" placeholder="Écris ta question…" autocomplete="off"><button class="btn" id="csend">➤</button></div><p class="muted">Ce prof fonctionne sans internet ni compte : il connaît uniquement cette séquence. Pour une vraie question difficile, demande à ton professeur.</p>';
+ const chat=$('#chat');
+ function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=String(t).replace(/<[^>]+>/g,'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+ function chips(list){$('#chips').innerHTML=list.map(c=>'<button>'+esc(c)+'</button>').join('');$('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent))}
+ const BASE=['Interroge-moi','Résume la séquence','Comment réussir l\'évaluation ?'].concat(D.suggestions||[]);
+ function askQ(){const q=POOL[qi%POOL.length];qi++;qmode=q;add('❓ Question '+(qcount+1)+' : '+q.q.replace(/<[^>]+>/g,'')+'\n'+q.c.map((c,j)=>'ABCD'[j]+') '+c).join('\n'),'bot');chips(['A','B','C','D','Arrête'])}
+ function reply(t){const n=norm(t);
+  if(qmode){if(/^(arrete|stop|fin)/.test(n)){const r='OK, on arrête. Score : '+qgood+'/'+qcount+'.';qmode=null;add(r,'bot');chips(BASE);return}
+   const L=n.toUpperCase().trim().charAt(0);let j='ABCD'.indexOf(L);if(j<0){j=qmode.c.findIndex(c=>norm(c)===n)}
+   if(j<0&&n.length<=3){add('Réponds par A, B, C ou D (ou « arrête »).','bot');return}
+   if(j<0){qmode=null;add('(On sort du mode questions.)','bot');reply(t);return}
+   qcount++;const ok=j===qmode.a;if(ok)qgood++;add((ok?'✔ Juste ! ':'✘ Non, c\'était '+'ABCD'[qmode.a]+') '+qmode.c[qmode.a]+'. ')+(qmode.e||'')+'\nScore : '+qgood+'/'+qcount,'bot');if(qcount>=3)mark('prof');askQ();return}
+  if(/interroge|quiz|questionne|teste moi|pose moi/.test(n)){qcount=0;qgood=0;add('C\'est parti ! Réponds par A, B, C ou D.','bot');askQ();return}
+  if(/(fais|ecris|redige|donne).{0,25}(devoir|redaction|paragraphe|developpement|reponse a ma|exercice|dissertation|ma copie)/.test(n)){add('Je ne vais pas l\'écrire à ta place : c\'est toi qui seras noté(e) le jour J 😉\nPar contre je peux t\'aider : dis-moi ce que tu as déjà écrit, ou demande « comment réussir l\'évaluation ? » pour avoir la méthode.','bot');return}
+  if(/^(salut|bonjour|coucou|hello|wesh|yo)\b/.test(n)){add('Salut ! Que veux-tu réviser ?','bot');chips(BASE);return}
+  if(/merci/.test(n)){add('Avec plaisir ! Bon courage pour l\'évaluation 💪','bot');return}
+  const toks=n.split(' ');const hit=k=>{if(k.includes(' '))return (' '+n+' ').includes(' '+k+' ');return toks.some(t=>t===k||(k.length>=4&&t.startsWith(k)&&t.length<=k.length+2)||(t.length>=5&&k.startsWith(t)&&k.length<=t.length+2))};
+  let best=null,bs=0;KB.forEach(e=>{let s=0;e.nk.forEach(k=>{if(hit(k))s+=k.length});if(s>bs){bs=s;best=e}});
+  if(best&&bs>=3){add(best.r,'bot');mark('prof');return}
+  add('Je n\'ai pas compris, ou ce n\'est pas dans cette séquence 🤔\nEssaie avec un mot-clé : '+D.notions.slice(0,6).map(x=>x.mot).join(', ')+'…\nOu tape « interroge-moi ».','bot');chips(BASE)}
+ function send(t){t=String(t).trim();if(!t)return;add(t,'me');$('#cin').value='';setTimeout(()=>reply(t),250)}
+ $('#csend').onclick=()=>send($('#cin').value);$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')send($('#cin').value)});
+ add(HELLO,'bot');chips(BASE);})();
+route();
+</script>
+</body>
+</html>

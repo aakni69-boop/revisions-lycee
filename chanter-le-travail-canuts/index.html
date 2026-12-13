@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réviser : Chanter le travail : les canuts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--c:#1f3b5c;--a:#ffcf3f;--bg:#f6f3ec;--ink:#1d1d1f;--mut:#5d5a55;--card:#fff;--ok:#1f8a4c;--ko:#c0392b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+body.dys{font-size:19px;line-height:1.75;letter-spacing:.03em;word-spacing:.12em}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.15;margin:.2em 0 .4em}
+button{font:inherit;cursor:pointer}
+header.hero{background:var(--c);color:#fff;padding:18px 16px 14px}
+.hero .kick{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:1.65rem;margin:.25em 0}
+.hero .q{font-style:italic;opacity:.95}
+.hero .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pbar{flex:1;min-width:140px;height:10px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a);width:0;transition:width .4s}
+.chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:4px 10px;font-size:.85rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;overflow-x:auto;border-bottom:2px solid #e6e1d6;scrollbar-width:none}
+nav.tabs a{flex:0 0 auto;padding:12px 13px;text-decoration:none;color:var(--mut);font-weight:700;font-size:.92rem;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--c);border-color:var(--c)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 70px}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border-radius:14px;padding:14px 15px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{color:var(--c);font-size:1.1rem}
+.lvl{display:inline-block;background:var(--a);color:#222;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:4px}
+.big{font-size:1.05rem}
+.btn{background:var(--c);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--c);border:2px solid var(--c)}
+.btn.small{padding:6px 11px;font-size:.88rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notion{border-left:4px solid var(--a);padding:6px 10px;margin:8px 0;background:#fffbea;border-radius:0 8px 8px 0}
+.notion b{color:var(--c)}
+.notion .ex{color:var(--mut);font-size:.93rem}
+.tl{position:relative;margin:8px 0 0 10px;padding-left:18px;border-left:3px solid var(--c)}
+.tl div{position:relative;margin:0 0 12px}
+.tl div:before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--a);border:3px solid var(--c)}
+.tl b{font-family:Archivo,sans-serif;color:var(--c)}
+.pieges li{margin:4px 0}
+.fc{perspective:1000px;height:250px;margin:14px 0}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.12rem;overflow:auto}
+.fc .f{background:var(--c);color:#fff;font-family:Archivo,sans-serif;font-size:1.3rem}
+.fc .b{background:#fff;transform:rotateY(180deg);border:3px solid var(--c)}
+.muted{color:var(--mut);font-size:.9rem}
+.qz-top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.timer{height:12px;background:#e6e1d6;border-radius:9px;overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;background:var(--c);width:100%}
+.qz-q{background:#fff;border-radius:14px;padding:16px;font-size:1.15rem;font-weight:700;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.ans{border:0;border-radius:12px;color:#fff;padding:14px 10px;min-height:84px;font-weight:700;text-align:left;display:flex;gap:8px;align-items:center;font-size:.98rem}
+.ans svg{flex:0 0 22px}
+.a0{background:#d8334a}.a1{background:#2f6fd6}.a2{background:#c98a00}.a3{background:#2a9446}
+.ans.dim{opacity:.35}.ans.good{outline:5px solid #111;opacity:1}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:700}
+.fb.ok{background:#dff3e6;color:var(--ok)}.fb.ko{background:#fbe3e0;color:var(--ko)}
+.score{font-family:Archivo,sans-serif;font-size:2.4rem;color:var(--c);text-align:center}
+.film{background:#101820;color:#fff;border-radius:16px;overflow:hidden;position:relative}
+.film .scr{min-height:300px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.film .emo{font-size:3.4rem;animation:pop .6s ease}
+.film h3{color:var(--a);font-size:1.3rem;animation:up .6s ease}
+.film p{animation:up .9s ease;font-size:1.05rem}
+.film .bar{display:flex;gap:4px;padding:8px 12px;background:#0b1117}
+.film .bar i{flex:1;height:5px;border-radius:3px;background:#3a4652}.film .bar i.on{background:var(--a)}
+.film .ctl{display:flex;gap:8px;justify-content:center;padding:10px;background:#0b1117;flex-wrap:wrap}
+.film .ctl button{background:#25313d;color:#fff;border:0;border-radius:9px;padding:8px 13px}
+.film .qbox button{display:block;width:100%;margin:6px 0;background:#25313d;color:#fff;border:2px solid #3a4652;border-radius:10px;padding:10px;text-align:left}
+.film .qbox button.good{background:#1f8a4c;border-color:#1f8a4c}.film .qbox button.bad{background:#a83226;border-color:#a83226}
+.map{position:relative;background:#cfe3ef;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.map svg{display:block;width:100%;height:auto}
+@keyframes pop{0%{transform:scale(.2);opacity:0}80%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.weak{background:#fbe3e0;border-radius:10px;padding:10px 12px;margin:8px 0}
+.strong{background:#dff3e6;border-radius:10px;padding:10px 12px;margin:8px 0}
+.weak b{color:var(--ko)}.strong b{color:var(--ok)}
+ol.steps li{margin:6px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eee}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.chat{background:#fff;border-radius:14px;padding:10px;height:56vh;min-height:320px;overflow-y:auto;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;margin:6px 0;white-space:pre-line}
+.msg.bot{background:#eef2f7;border-bottom-left-radius:4px}
+.msg.me{background:var(--c);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{background:#fff;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:5px 11px;font-size:.88rem;font-weight:700}
+.inrow{display:flex;gap:8px;margin-top:8px}
+.inrow input{flex:1;font:inherit;padding:11px;border-radius:10px;border:2px solid #cfc8b8}
+.dl a{display:inline-block;margin:4px 8px 4px 0;color:var(--c);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kick" id="kick"></div>
+  <h1 id="titre"></h1>
+  <div class="q" id="pb"></div>
+  <div class="row"><div class="pbar"><i id="pbar"></i></div><span class="chip" id="ptxt">0 %</span>
+  <button class="chip" id="dys" aria-pressed="false">Lecture facilitée</button></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#essentiel" data-t="essentiel">📌 L'essentiel</a>
+  <a href="#cartes" data-t="cartes">🃏 Cartes</a>
+  <a href="#quiz" data-t="quiz">⚡ Quiz chrono</a>
+  <a href="#film" data-t="film">🎬 Film animé</a>
+  <a href="#methode" data-t="methode">✍️ L'évaluation</a>
+  <a href="#prof" data-t="prof">💬 Mon prof</a>
+</nav>
+<main>
+<section class="tab" id="t-essentiel"></section>
+<section class="tab" id="t-cartes"></section>
+<section class="tab" id="t-quiz"></section>
+<section class="tab" id="t-film"></section>
+<section class="tab" id="t-methode"></section>
+<section class="tab" id="t-prof"></section>
+</main>
+<footer>LP des Canuts · Vaulx-en-Velin · appli de révision gratuite, sans compte. Tes progrès restent sur ton téléphone.</footer>
+<script>
+const D={"slug": "chanter-le-travail-canuts", "classe": "1re Bac Pro AGORA", "niveau": "1re", "matiere": "Français", "sequence": "Séquence 2", "titre": "Chanter le travail : les canuts", "question": "Comment une chanson peut-elle donner la parole aux travailleurs ?", "couleur": "#7a1f45", "accent": "#f2c14e", "examen": "bac", "evaluation": "Évaluation finale en 2 parties. <b>Partie 1 (lecture /8)<\/b> : questions sur une strophe des « Canuts » (les « grands de la terre », le vers « sans drap on nous enterre », le changement de ton), avec <b>citations et lignes<\/b>. <b>Partie 2 (écriture /12)<\/b> : écrire un <b>couplet et un refrain<\/b> « C'est nous les… » sur un métier d'aujourd'hui, en <b>2 jets<\/b>.", "essentiel": [{"titre": "« Les Canuts » (1894) : la parole aux ouvriers", "texte": "Aristide <b>Bruant<\/b> écrit une chanson sur les <b>canuts<\/b>, les ouvriers de la soie de Lyon (la Croix-Rousse), qui se sont révoltés en <b>1831<\/b> et <b>1834<\/b>. La chanson fait parler les ouvriers eux-mêmes : « <b>C'est nous les canuts<\/b> »."}, {"titre": "L'opposition « nous / vous »", "texte": "« <b>Vous<\/b> » = les puissants : « grands de l'Église » (chasuble d'or), « grands de la terre » (manteaux, rubans). « <b>Nous<\/b> » = les « pauvres canuts » qui « n'ont pas de chemise ». <b>Antithèse<\/b> : ceux qui tissent l'or n'ont rien à se mettre. Ils produisent la richesse <b>sans en profiter<\/b>, même dans la mort : « <b>sans drap on nous enterre<\/b> »."}, {"titre": "De la plainte à la menace", "texte": "Le ton est d'abord <b>plaintif et amer<\/b>, puis <b>menaçant<\/b> au 3e couplet : « <b>notre règne arrivera<\/b> / Quand votre règne finira », « <b>la révolte qui gronde<\/b> ». Les canuts tisseront « le <b>linceul du vieux monde<\/b> » : ils annoncent la fin de l'ancienne société. Le refrain change : « Nous allons tout nus » devient « <b>Nous n'irons plus nus<\/b> »."}, {"titre": "Hugo, « Melancholia » (1856) : le travail des enfants", "texte": "Hugo dénonce le travail des enfants : « <b>Où vont tous ces enfants dont pas un seul ne rit ?<\/b> », « filles de huit ans », « <b>quinze heures<\/b> sous des meules ». Répétition de « <b>même<\/b> » et « éternellement » : un travail monotone, sans fin, comme une prison. Registre <b>pathétique<\/b> : il veut provoquer la <b>pitié<\/b> et l'<b>indignation<\/b>."}, {"titre": "Bruant et Hugo : comparer", "texte": "<b>Ressemblance<\/b> : les deux dénoncent la dureté et l'injustice du travail au XIXe siècle. <b>Différences<\/b> : chez Bruant, les ouvriers adultes parlent eux-mêmes (« <b>nous<\/b> ») avec colère, pour <b>revendiquer et menacer<\/b> ; chez Hugo, un poète extérieur parle des enfants (« <b>ils<\/b> ») avec tristesse, pour <b>émouvoir<\/b> le lecteur."}, {"titre": "Pourquoi une chanson ?", "texte": "Une chanson <b>se retient<\/b> facilement, <b>se chante ensemble<\/b> (elle unit le groupe), <b>circule sans écrit<\/b> (beaucoup d'ouvriers lisaient peu) et <b>donne du courage<\/b>. C'est une <b>arme<\/b> des travailleurs : une chanson engagée donne la parole à ceux qu'on n'entend pas."}], "reperesTitre": "La structure des « Canuts »", "reperes": [{"date": "Couplet 1", "texte": "L'Église : « chasuble d'or » (l. 2) pour les « grands de l'Église » (l. 3) / les canuts « n'ont pas de chemise » (l. 4).", "k": ["couplet 1", "eglise", "chasuble", "chemise"]}, {"date": "Refrain", "texte": "« C'est nous les canuts, / Nous allons tout nus » : la plainte.", "k": ["refrain", "tout nus"]}, {"date": "Couplet 2", "texte": "Le pouvoir : « manteaux ou rubans en sautoir » (l. 9) pour les « grands de la terre » (l. 10) / « sans drap on nous enterre » (l. 11).", "k": ["couplet 2", "grands de la terre", "drap", "enterre", "manteaux"]}, {"date": "Couplet 3", "texte": "La menace : « notre règne arrivera » (l. 15), « le linceul du vieux monde », « la révolte qui gronde » (l. 18).", "k": ["couplet 3", "regne", "linceul", "revolte", "menace"]}, {"date": "Refrain final", "texte": "« Nous n'irons plus nus » (l. 20) : la situation va changer.", "k": ["n irons plus nus", "refrain final"]}], "notions": [{"mot": "Canut", "def": "ouvrier qui tisse la soie à Lyon, surtout à la Croix-Rousse, au XIXe siècle.", "ex": "les révoltes des canuts en 1831 et 1834.", "k": ["canut", "canuts", "soie", "croix rousse", "lyon"]}, {"mot": "Chanson engagée", "def": "chanson qui défend une cause et dénonce une injustice.", "ex": "« Les Canuts » de Bruant (1894).", "k": ["chanson engagee", "engagee", "engagement", "chanson"]}, {"mot": "Couplet / refrain", "def": "le couplet change à chaque fois ; le refrain revient entre les couplets.", "ex": "« C'est nous les canuts » est le refrain.", "k": ["couplet", "refrain", "strophe"]}, {"mot": "Antithèse", "def": "rapprochement de deux idées opposées pour frapper le lecteur.", "ex": "ils tissent l'or / ils n'ont pas de chemise.", "k": ["antithese", "opposition"]}, {"mot": "Opposition nous / vous", "def": "les pronoms séparent deux groupes : les ouvriers et les puissants.", "ex": "« Nous en tissons pour vous, grands de l'Église ».", "k": ["nous vous", "pronom", "pronoms"]}, {"mot": "Ton plaintif", "def": "ton de celui qui se plaint, qui exprime sa souffrance.", "ex": "« Nous allons tout nus ».", "k": ["plaintif", "plainte", "ton"]}, {"mot": "Ton menaçant", "def": "ton qui annonce une action contre quelqu'un.", "ex": "« la révolte qui gronde ».", "k": ["menacant", "menace"]}, {"mot": "Registre pathétique", "def": "texte qui cherche à émouvoir, à provoquer la pitié.", "ex": "les enfants de « Melancholia » : « pas un seul ne rit ».", "k": ["pathetique", "pitie", "emouvoir"]}, {"mot": "Répétition", "def": "reprise d'un même mot pour insister.", "ex": "« Dans la même prison le même mouvement » (Hugo).", "k": ["repetition", "meme", "eternellement"]}, {"mot": "Linceul", "def": "drap dans lequel on enveloppe un mort.", "ex": "« le linceul du vieux monde » : la mort de l'ancienne société.", "k": ["linceul", "vieux monde"]}], "citations": [{"c": "« Nous en tissons pour vous, grands de l'Église, / Et nous, pauvres canuts, n'avons pas de chemise » (l. 3-4)", "s": "Opposition nous / vous + antithèse : ils produisent la richesse sans en profiter."}, {"c": "« Et nous, pauvres canuts, sans drap on nous enterre » (l. 11)", "s": "Si pauvres qu'ils n'ont même pas de drap pour être enterrés."}, {"c": "« Mais notre règne arrivera » (l. 15) ; « la révolte qui gronde » (l. 18)", "s": "La plainte devient menace."}, {"c": "« Nous n'irons plus nus » (l. 20)", "s": "Le refrain change : la situation va changer."}, {"c": "« Où vont tous ces enfants dont pas un seul ne rit ? » (Hugo, l. 1)", "s": "Question rhétorique, registre pathétique."}, {"c": "« quinze heures sous des meules » ; « Dans la même prison le même mouvement » (Hugo)", "s": "Durée épuisante, répétition : un travail sans fin, comme une prison."}], "citationsTitre": "Les citations-preuves (avec les lignes)", "pieges": ["Citer sans <b>guillemets<\/b> ou sans <b>numéro de ligne<\/b> : au bac, citation exacte + ligne.", "Dire « c'est une chanson sur les ouvriers » sans montrer l'<b>opposition nous / vous<\/b>.", "Oublier le <b>changement de ton<\/b> au 3e couplet et la <b>transformation du refrain<\/b>.", "Comparer Bruant et Hugo sans <b>une ressemblance ET une différence<\/b>, prouvées dans les deux textes.", "Dans l'atelier d'écriture : oublier le <b>refrain<\/b> ou le <b>vocabulaire du métier<\/b>, ou faire un 2e jet identique au 1er."], "cartes": [{"q": "Qui parle dans « Les Canuts » ? Et chez Hugo ?", "r": "Bruant : les canuts eux-mêmes (« nous »). Hugo : un poète extérieur qui parle des enfants (« ils »)."}, {"q": "But de Bruant / but de Hugo ?", "r": "Bruant : revendiquer et menacer. Hugo : émouvoir le lecteur et le faire réagir."}, {"q": "Pourquoi la chanson est-elle une arme ?", "r": "Elle se retient, se chante ensemble, circule sans écrit, donne du courage."}, {"q": "Les contraintes du couplet à écrire", "r": "Opposition nous / vous, une antithèse, un refrain « C'est nous les… », le vocabulaire du métier."}, {"q": "Comment le refrain change-t-il ?", "r": "« Nous allons tout nus » devient « Nous n'irons plus nus » (l. 20)."}], "quiz": [{"q": "Qui a écrit « Les Canuts » ?", "c": ["Aristide Bruant", "Victor Hugo", "Lamartine", "Apollinaire"], "a": 0, "e": "En 1894."}, {"q": "Les canuts sont des ouvriers…", "c": ["de la soie, à Lyon", "des mines, dans le Nord", "du chemin de fer", "des ports"], "a": 0, "e": "Surtout à la Croix-Rousse."}, {"q": "Dans la chanson, « vous » désigne…", "c": ["les puissants", "les canuts", "les enfants", "le lecteur"], "a": 0, "e": "Grands de l'Église, grands de la terre."}, {"q": "« Nous en tissons pour vous… / Et nous… n'avons pas de chemise » : procédé ?", "c": ["Antithèse", "Comparaison", "Personnification", "Hyperbole"], "a": 0, "e": "Ils tissent l'or mais n'ont rien."}, {"q": "Que veut dire « sans drap on nous enterre » ?", "c": ["Ils sont trop pauvres même pour la mort", "Ils dorment sans drap", "Ils vendent leurs draps", "Ils travaillent la nuit"], "a": 0, "e": "Ils produisent la richesse sans en profiter, même morts."}, {"q": "Comment évolue le ton de la chanson ?", "c": ["De la plainte à la menace", "De la joie à la tristesse", "De la colère au calme", "Il ne change pas"], "a": 0, "e": "Le 3e couplet menace."}, {"q": "Le refrain final devient…", "c": ["« Nous n'irons plus nus »", "« Nous allons tout nus »", "« C'est vous les canuts »", "« Nous sommes heureux »"], "a": 0, "e": "Ligne 20 : la situation va changer."}, {"q": "« le linceul du vieux monde » annonce…", "c": ["la fin de l'ancienne société", "un enterrement réel", "un nouveau tissu", "une fête"], "a": 0, "e": "Les canuts tisseront la mort de ce monde injuste."}, {"q": "Dans « Melancholia », Hugo parle…", "c": ["d'enfants qui travaillent", "des canuts", "de soldats", "de paysans heureux"], "a": 0, "e": "« Ces filles de huit ans »."}, {"q": "Combien d'heures travaillent les enfants chez Hugo ?", "c": ["Quinze heures", "Huit heures", "Cinq heures", "Vingt-quatre heures"], "a": 0, "e": "« quinze heures sous des meules »."}, {"q": "Registre de « Melancholia » ?", "c": ["Pathétique", "Comique", "Épique", "Fantastique"], "a": 0, "e": "Il veut provoquer la pitié."}, {"q": "Effet de la répétition de « même » chez Hugo ?", "c": ["Un travail monotone, sans fin", "Un travail joyeux", "Un travail varié", "Un travail court"], "a": 0, "e": "« la même prison le même mouvement »."}, {"q": "Une différence entre Bruant et Hugo ?", "c": ["Bruant fait parler les ouvriers, Hugo parle d'eux", "Aucune différence", "Les deux sont des chansons", "Hugo menace, Bruant émeut"], "a": 0, "e": "« nous » contre « ils »."}, {"q": "Une ressemblance entre Bruant et Hugo ?", "c": ["Ils dénoncent la dureté du travail", "Ils parlent d'enfants", "Ils sont joyeux", "Ils parlent de l'Église"], "a": 0, "e": "Au XIXe siècle."}, {"q": "Pourquoi une chanson est-elle efficace ?", "c": ["Elle se retient et se chante ensemble", "Elle est longue", "Elle est en latin", "Elle est secrète"], "a": 0, "e": "Elle unit et donne du courage."}, {"q": "Écrire en 2 jets, c'est…", "c": ["écrire, relire avec une grille, améliorer", "recopier deux fois", "écrire à deux", "écrire en 2 minutes"], "a": 0, "e": "Le 2e jet doit vraiment améliorer."}], "film": {"titre": "Les canuts de la Croix-Rousse", "etapes": [{"emo": "🧵", "titre": "Lyon, XIXe siècle", "texte": "Sur la colline de la Croix-Rousse, des milliers d'ouvriers tissent la soie sur de grands métiers à tisser : ce sont les canuts. Ils travaillent très dur pour un salaire très bas."}, {"emo": "✊", "titre": "1831 et 1834 : la révolte", "texte": "Les canuts se révoltent pour être mieux payés. Leurs révoltes sont réprimées. Soixante ans plus tard, en 1894, Aristide Bruant leur donne une voix dans une chanson."}, {"emo": "⛪", "titre": "Couplet 1 : nous et vous", "texte": "Pour chanter à l'église, il faut une chasuble d'or. Nous en tissons pour vous, grands de l'Église, et nous, pauvres canuts, n'avons pas de chemise."}, {"qcm": {"q": "Quel procédé oppose l'or tissé et l'absence de chemise ?", "c": ["Une antithèse", "Une comparaison", "Une ellipse"], "a": 0, "e": "Deux idées opposées rapprochées : ils produisent la richesse sans en profiter."}}, {"emo": "👑", "titre": "Couplet 2 : les grands de la terre", "texte": "Pour gouverner, il faut des manteaux ou des rubans. Les canuts les tissent pour les puissants, mais ils sont si pauvres que, morts, on les enterre sans drap."}, {"emo": "⚡", "titre": "Couplet 3 : la menace", "texte": "Mais notre règne arrivera, quand votre règne finira. Les canuts tisseront le linceul du vieux monde, car on entend déjà la révolte qui gronde."}, {"qcm": {"q": "Comment change le refrain à la fin ?", "c": ["« Nous allons tout nus » devient « Nous n'irons plus nus »", "Il disparaît", "Il devient joyeux"], "a": 0, "e": "La plainte devient une promesse de changement."}}, {"emo": "👧", "titre": "Hugo et les enfants au travail", "texte": "Victor Hugo, lui, regarde des enfants de huit ans qui travaillent quinze heures, toujours le même mouvement, dans la même prison. Il ne fait pas parler les enfants : il veut nous émouvoir."}, {"qcm": {"q": "Quelle est la grande différence entre Bruant et Hugo ?", "c": ["Bruant fait parler les ouvriers, Hugo parle d'eux pour émouvoir", "Hugo est plus en colère", "Bruant parle d'enfants"], "a": 0, "e": "« Nous » chez Bruant, « ils » chez Hugo."}}, {"emo": "🎤", "titre": "Et toi ? C'est nous les…", "texte": "À ton tour : choisis un métier d'aujourd'hui. Oppose nous et vous, ajoute une antithèse, le vocabulaire du métier, et un refrain. Par exemple : C'est nous les assistants, toujours là, jamais devant."}]}, "methode": {"titre": "Réussir l'évaluation finale", "sujet": "Partie 1 : « Qui sont les “grands de la terre” ? Expliquez le vers “sans drap on nous enterre”. Comment le ton change-t-il dans le dernier couplet ? » — Partie 2 : « Écrivez un couplet et un refrain “C'est nous les…” sur un métier d'aujourd'hui. »", "etapes": ["Lecture : je réponds par une phrase, puis je <b>cite entre guillemets<\/b> avec le <b>numéro de ligne<\/b>, puis j'<b>explique<\/b>.", "Pour le changement de ton : je montre l'<b>avant<\/b> (plainte) et l'<b>après<\/b> (menace) avec deux citations.", "Écriture, 1er jet : je choisis un <b>métier<\/b>, je liste son <b>vocabulaire<\/b>, j'oppose « <b>nous<\/b> » (les travailleurs) et « <b>vous<\/b> » (ceux qui profitent).", "J'ajoute une <b>antithèse<\/b> et un <b>refrain<\/b> « C'est nous les… ».", "2e jet : je relis avec la <b>grille<\/b>, j'améliore vraiment (mots plus précis, rythme, orthographe)."], "faible": "Les grands de la terre c'est des gens riches. Le ton change à la fin.", "pourquoiFaible": "Pas de citation, pas de ligne, pas d'explication de la menace.", "fort": "Les « grands de la terre » (l. 10) sont les puissants, les gouvernants, qui portent « manteaux ou rubans en sautoir » (l. 9), signes de pouvoir et d'honneurs. Le vers « sans drap on nous enterre » (l. 11) montre que les canuts tissent les étoffes des puissants mais sont si pauvres qu'ils n'ont même pas de drap pour être enterrés. Dans le dernier couplet, la plainte devient menace : « notre règne arrivera » (l. 15), « la révolte qui gronde » (l. 18), et le refrain devient « Nous n'irons plus nus » (l. 20). — Exemple de couplet : « Pour signer les grands contrats, / Il faut des dossiers en bon état. / Nous les rangeons pour vous, les chefs pressés, / Et nous, on court, sans jamais souffler. / C'est nous les assistants, / Toujours là, jamais devant. »", "bareme": "Partie 1 /8 (2 + 3 + 3) : citations exactes avec lignes exigées. Partie 2 /12 : 1er jet /7 (opposition nous/vous 2, antithèse 1,5, refrain 1,5, vocabulaire du métier 2) ; 2e jet /5 (améliorations réelles 3, langue 2)."}, "checklist": ["Je sais qui étaient les canuts et dater la chanson (Bruant, 1894).", "Je sais expliquer l'opposition nous / vous avec deux citations et leurs lignes.", "Je sais expliquer l'antithèse des lignes 3-4.", "Je sais expliquer « sans drap on nous enterre » (l. 11).", "Je sais montrer le passage de la plainte à la menace (l. 15, 18, 20).", "Je sais comparer Bruant et Hugo : une ressemblance, une différence.", "Je sais écrire un couplet : nous / vous, antithèse, refrain, vocabulaire du métier."], "kb": [{"k": ["bruant", "les canuts", "1894", "auteur"], "r": "🎵 « Les Canuts », chanson d'Aristide Bruant (1894), qui donne la parole aux ouvriers de la soie de Lyon. Trois couplets et un refrain qui change à la fin."}, {"k": ["hugo", "melancholia", "enfants", "quinze heures"], "r": "👧 Victor Hugo, « Melancholia » (Les Contemplations, 1856) : il dénonce le travail des enfants (« filles de huit ans », « quinze heures sous des meules »). Répétition de « même » : travail monotone, sans fin. Registre pathétique."}, {"k": ["comparer", "comparaison", "ressemblance", "difference", "bruant et hugo"], "r": "⚖️ Bruant / Hugo :\n• Ressemblance : les deux dénoncent la dureté du travail au XIXe siècle.\n• Différences : qui parle (« nous » les canuts / « ils », un poète extérieur), le sentiment (colère et menace / pitié), le but (revendiquer / émouvoir).\nToujours une citation avec sa ligne pour chaque texte !"}, {"k": ["ecrire", "ecriture", "atelier", "couplet a ecrire", "c est nous les", "metier"], "r": "✍️ Ton couplet : 1) un métier d'aujourd'hui et son vocabulaire ; 2) « nous » (les travailleurs) contre « vous » (ceux qui en profitent) ; 3) une antithèse ; 4) un refrain « C'est nous les… ». Puis 2e jet avec la grille. Je ne l'écris pas pour toi, mais montre-moi ton idée de métier !"}, {"k": ["pourquoi une chanson", "arme", "pourquoi chanter"], "r": "🎤 Une chanson se retient, se chante ensemble (elle unit), circule sans écrit (beaucoup d'ouvriers lisaient peu) et donne du courage : c'est une arme des travailleurs."}, {"k": ["revolte", "1831", "1834", "insurrection"], "r": "✊ Les canuts de Lyon se sont révoltés en 1831 et en 1834 pour de meilleurs salaires. La chanson de Bruant (1894) reprend cette mémoire ouvrière."}], "suggestions": ["L'opposition nous / vous", "Comparer Bruant et Hugo", "Écrire mon couplet"], "autotest": [{"q": "Qui sont les canuts ?", "r": "Les ouvriers de la soie de Lyon (Croix-Rousse)."}, {"q": "Qui désigne « vous » dans la chanson ?", "r": "Les puissants : grands de l'Église, grands de la terre."}, {"q": "Explique « sans drap on nous enterre » (l. 11).", "r": "Ils tissent pour les riches mais n'ont même pas de drap à leur mort."}, {"q": "Comment change le ton ?", "r": "Plainte puis menace : « notre règne arrivera » (l. 15)."}, {"q": "But de Hugo dans « Melancholia » ?", "r": "Émouvoir, provoquer la pitié et l'indignation."}, {"q": "Les 4 contraintes du couplet ?", "r": "Nous / vous, antithèse, refrain, vocabulaire du métier."}]};
+const P=D.slug+'-';
+const S=k=>{try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}};
+const W=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+document.documentElement.style.setProperty('--c',D.couleur);
+document.documentElement.style.setProperty('--a',D.accent||'#ffcf3f');
+$('#kick').textContent=D.classe+' · '+D.matiere+' · '+D.sequence;
+$('#titre').textContent=D.titre;$('#pb').textContent='« '+D.question+' »';
+// ---- progression
+const STEPS=['essentiel','cartes','quiz','film','methode','prof'];
+function mark(k){const d=S('done')||{};if(!d[k]){d[k]=1;W('done',d)}prog()}
+function prog(){const d=S('done')||{};const n=STEPS.filter(k=>d[k]).length;const p=Math.round(100*n/STEPS.length);$('#pbar').style.width=p+'%';$('#ptxt').textContent=p+' %'}
+prog();
+// ---- dys
+function setDys(on){document.body.classList.toggle('dys',on);$('#dys').setAttribute('aria-pressed',on);W('dys',on)}
+$('#dys').onclick=()=>setDys(!document.body.classList.contains('dys'));setDys(!!S('dys'));
+// ---- voix
+let voix=null;
+function speak(t,end){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,''));u.lang='fr-FR';u.rate=.98;
+ if(!voix){voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}if(voix)u.voice=voix;if(end)u.onend=end;speechSynthesis.speak(u);return true}catch(e){return false}}
+try{speechSynthesis.onvoiceschanged=()=>{voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}}catch(e){}
+// ---- routing
+function route(){const t=(location.hash||'#essentiel').slice(1);const ok=STEPS.includes(t)?t:'essentiel';
+ document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+ok));
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok));
+ try{speechSynthesis.cancel()}catch(e){}if(ok!=='film')filmStop();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+// ================= ESSENTIEL
+(function(){let h='<div class="card"><span class="lvl">Ton évaluation</span><div>'+D.evaluation+'</div>'+
+ '<div class="dl muted" style="margin-top:8px">📄 <a href="'+D.slug+'-fiche.pdf" download>Fiche de révision (PDF)</a><a href="'+D.slug+'-fiche.docx" download>Fiche (Word)</a></div></div>';
+ h+='<h2>À retenir en '+D.essentiel.length+' points</h2>';
+ D.essentiel.forEach((b,i)=>{h+='<div class="card"><span class="lvl">'+(i+1)+'</span><h3>'+b.titre+'</h3><div>'+b.texte+'</div><div class="btns"><button class="btn alt small" data-say="'+i+'">🔊 Écouter</button></div></div>'});
+ h+='<h2>'+(D.reperesTitre||'Les repères')+'</h2><div class="card"><div class="tl">'+D.reperes.map(r=>'<div><b>'+r.date+'</b> — '+r.texte+'</div>').join('')+'</div></div>';
+ h+='<h2>Les mots à savoir définir</h2><div class="card">'+D.notions.map(n=>'<div class="notion"><b>'+n.mot+'</b> : '+n.def+(n.ex?'<div class="ex">Exemple : '+n.ex+'</div>':'')+'</div>').join('')+'</div>';
+ if(D.citations&&D.citations.length)h+='<h2>'+(D.citationsTitre||'Les citations-preuves')+'</h2><div class="card">'+D.citations.map(c=>'<div class="notion"><b>'+c.c+'</b><div class="ex">'+c.s+'</div></div>').join('')+'</div>';
+ h+='<h2>⚠️ Les pièges</h2><div class="card"><ul class="pieges">'+D.pieges.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>';
+ h+='<div class="btns"><button class="btn" id="essOk">J\'ai tout relu ✔</button><a class="btn alt" href="#cartes" style="text-decoration:none">Passer aux cartes →</a></div>';
+ $('#t-essentiel').innerHTML=h;
+ $('#t-essentiel').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const x=D.essentiel[+b.dataset.say];speak(x.titre+'. '+x.texte)}});
+ $('#essOk').onclick=()=>{mark('essentiel');$('#essOk').textContent='Bravo, c\'est noté ✔'};
+})();
+
+// ================= CARTES
+const CARDS=D.notions.map(n=>({q:n.mot,r:n.def+(n.ex?'<br><span class="muted">Ex. : '+n.ex+'</span>':'')})).concat(D.cartes||[]);
+(function(){const box=$('#t-cartes');let cur=0,seen=0;
+ function pick(){const w=S('w')||{};let tot=0;const ws=CARDS.map((c,i)=>{const v=(w[i]||2);tot+=v;return v});let r=Math.random()*tot;for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0&&i!==cur)return i}return (cur+1)%CARDS.length}
+ function show(){const c=CARDS[cur];box.querySelector('.fc').classList.remove('flip');box.querySelector('.f').innerHTML=c.q;box.querySelector('.b').innerHTML=c.r;box.querySelector('#fcn').textContent=(seen)+' cartes vues · '+CARDS.length+' dans le paquet'}
+ function rate(ok){const w=S('w')||{};w[cur]=Math.max(1,Math.min(6,(w[cur]||2)+(ok?-1:2)));W('w',w);seen++;if(seen>=8)mark('cartes');cur=pick();show()}
+ box.innerHTML='<h2>Cartes mémoire</h2><p class="muted">Lis la question, réponds dans ta tête, puis touche la carte pour la retourner. Les cartes que tu rates reviennent plus souvent.</p>'+
+ '<div class="fc"><div class="in"><div class="f"></div><div class="b"></div></div></div>'+
+ '<div class="btns"><button class="btn" id="fcOk" style="background:var(--ok)">Je savais 👍</button><button class="btn" id="fcKo" style="background:var(--ko)">À revoir 🔁</button><button class="btn alt" id="fcSay">🔊</button></div><p class="muted" id="fcn"></p>';
+ cur=Math.floor(Math.random()*CARDS.length);
+ box.querySelector('.fc').onclick=()=>box.querySelector('.fc').classList.toggle('flip');
+ $('#fcOk').onclick=()=>rate(true);$('#fcKo').onclick=()=>rate(false);
+ $('#fcSay').onclick=()=>{const c=CARDS[cur];speak(box.querySelector('.fc').classList.contains('flip')?c.r:c.q)};
+ show();})();
+
+// ================= QUIZ CHRONO
+const SH=['<svg viewBox="0 0 20 20"><polygon points="10,2 19,18 1,18" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><polygon points="10,1 19,10 10,19 1,10" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="#fff"/></svg>'];
+(function(){const box=$('#t-quiz');let L=[],i=0,pts=0,streak=0,errs=[],tm=null,t0=0,lim=20,locked=false;
+ function home(){const best=S('best')||0;box.innerHTML='<h2>⚡ Quiz chrono</h2><div class="card big">10 questions tirées au hasard parmi '+D.quiz.length+'. Plus tu réponds vite <b>et juste</b>, plus tu gagnes de points (1000 max par question). Une série de bonnes réponses donne un bonus.<p>🏆 Ton record : <b>'+best+'</b> points</p><button class="btn" id="qzGo">C\'est parti !</button></div>'+
+  '<p class="muted">En classe, ton prof peut lancer le même quiz sur grand écran.</p>';$('#qzGo').onclick=start}
+ function start(){L=shuffle(D.quiz).slice(0,10);i=0;pts=0;streak=0;errs=[];ask()}
+ function ask(){locked=false;const q=L[i];lim=q.t||20;const order=shuffle([0,1,2,3].slice(0,q.c.length));
+  box.innerHTML='<div class="qz-top"><span>Question '+(i+1)+'/'+L.length+'</span><span>'+pts+' pts'+(streak>1?' · 🔥'+streak:'')+'</span></div><div class="timer"><i id="tbar"></i></div><div class="qz-q">'+q.q+'</div><div class="grid4">'+
+  order.map((k,n)=>'<button class="ans a'+n+'" data-k="'+k+'">'+SH[n]+'<span>'+q.c[k]+'</span></button>').join('')+'</div><div id="qfb"></div>';
+  t0=Date.now();clearInterval(tm);tm=setInterval(()=>{const e=(Date.now()-t0)/1000;const b=$('#tbar');if(b)b.style.width=Math.max(0,100-100*e/lim)+'%';if(e>=lim){answer(-1)}},100);
+  box.querySelectorAll('.ans').forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+ function answer(k){if(locked)return;locked=true;clearInterval(tm);const q=L[i];const e=(Date.now()-t0)/1000;const ok=k===q.a;
+  box.querySelectorAll('.ans').forEach(b=>{const kk=+b.dataset.k;b.classList.add(kk===q.a?'good':'dim')});
+  let g=0;if(ok){streak++;g=Math.round(1000*(1-Math.min(e,lim)/lim/2))+(streak>=3?100:0);pts+=g}else{streak=0;errs.push(q)}
+  $('#qfb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'">'+(ok?'✔ Juste ! +'+g+' pts':(k<0?'⏱ Temps écoulé !':'✘ Raté.'))+'<div style="font-weight:400;color:#222;margin-top:4px">'+(q.e||'')+'</div></div><div class="btns"><button class="btn" id="qNext">'+(i+1<L.length?'Question suivante →':'Voir mon score')+'</button></div>';
+  $('#qNext').onclick=()=>{i++;i<L.length?ask():end()}}
+ function end(){const best=S('best')||0;if(pts>best)W('best',pts);mark('quiz');const n=L.length-errs.length;
+  box.innerHTML='<h2>Résultat</h2><div class="card"><div class="score">'+pts+' pts</div><p style="text-align:center">'+n+' bonnes réponses sur '+L.length+(pts>best?' · 🏆 Nouveau record !':'')+'</p></div>'+
+  (errs.length?'<h3>À revoir</h3>'+errs.map(q=>'<div class="card"><b>'+q.q+'</b><br>✔ '+q.c[q.a]+'<div class="muted">'+(q.e||'')+'</div></div>').join(''):'<div class="card">Aucune erreur, c\'est parfait 👏</div>')+
+  '<div class="btns"><button class="btn" id="qzR">Rejouer</button><a class="btn alt" href="#film" style="text-decoration:none">Voir le film animé →</a></div>';$('#qzR').onclick=start}
+ home();})();
+
+// ================= FILM ANIMÉ
+let filmT=null,filmPlay=false;
+function filmStop(){filmPlay=false;clearTimeout(filmT);try{speechSynthesis.cancel()}catch(e){}const b=document.getElementById('fPlay');if(b)b.textContent='▶ Lecture'}
+(function(){const F=D.film,box=$('#t-film');let k=0,answered={};
+ const M=D.carte;
+ function mapSvg(upto){if(!M)return'';const [x0,y0,w,h]=M.vb;
+  let s='<div class="map"><svg viewBox="'+x0+' '+y0+' '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#cfe3ef"/><image href="world-land.png" x="-180" y="-90" width="360" height="180" preserveAspectRatio="none"/>';
+  const pts=M.points;
+  for(let j=1;j<pts.length&&j<=upto;j++){const a=pts[j-1],b=pts[j];const path=(b.via||[]).concat([[b.lon,b.lat]]);let d='M'+a.lon+' '+(-a.lat);path.forEach(p=>d+=' L'+p[0]+' '+(-p[1]));
+   s+='<path d="'+d+'" fill="none" stroke="'+(b.col||'#c0392b')+'" stroke-width="'+(w/180)+'" stroke-dasharray="'+(b.mode==='mer'?w/90+' '+w/180:'none')+'" stroke-linecap="round"/>'}
+  pts.forEach((p,j)=>{if(j>upto)return;const on=j===upto;s+='<circle cx="'+p.lon+'" cy="'+(-p.lat)+'" r="'+(w/(on?70:110))+'" fill="'+(on?'#ffcf3f':'#1d1d1f')+'" stroke="#1d1d1f" stroke-width="'+(w/400)+'"/>';
+   s+='<text x="'+(p.lon+(p.dx||1.2)*w/100)+'" y="'+(-p.lat+(p.dy||0.8)*w/100)+'" font-size="'+(w/(on?34:44))+'" font-family="Archivo,sans-serif" font-weight="800" fill="#1d1d1f" '+(p.anchor?'text-anchor="'+p.anchor+'"':'')+' paint-order="stroke" stroke="#fff" stroke-width="'+(w/300)+'">'+p.nom+'</text>'});
+  return s+'</svg></div>'}
+ function lastPt(){for(let j=k;j>=0;j--){if(F.etapes[j].pt!==undefined)return F.etapes[j].pt}return -1}
+ function draw(){const st=F.etapes[k];
+  let h='<h2>🎬 '+F.titre+'</h2><p class="muted">Un film en '+F.etapes.length+' scènes, lu à voix haute. Il s\'arrête pour te poser des questions. Monte le son 🔊</p>'+mapSvg(lastPt())+'<div class="film"><div class="bar">'+F.etapes.map((x,j)=>'<i class="'+(j<=k?'on':'')+'"></i>').join('')+'</div><div class="scr" id="scr">';
+  if(st.qcm){const q=st.qcm;h+='<div class="emo">❓</div><h3>Pause question</h3><p>'+q.q+'</p><div class="qbox">'+q.c.map((c,j)=>'<button data-j="'+j+'">'+c+'</button>').join('')+'</div><div id="fq"></div>'}
+  else h+='<div class="emo">'+st.emo+'</div><h3>'+st.titre+'</h3><p>'+st.texte+'</p>';
+  h+='</div><div class="ctl"><button id="fPrev">⏮</button><button id="fPlay">'+(filmPlay?'⏸ Pause':'▶ Lecture')+'</button><button id="fNext">⏭</button></div></div>';
+  box.innerHTML=h;
+  $('#fPrev').onclick=()=>{filmStop();if(k>0){k--;draw()}};
+  $('#fNext').onclick=()=>{filmStop();next()};
+  $('#fPlay').onclick=()=>{if(filmPlay){filmStop()}else{filmPlay=true;$('#fPlay').textContent='⏸ Pause';play()}};
+  if(st.qcm)box.querySelectorAll('.qbox button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===st.qcm.a;box.querySelectorAll('.qbox button').forEach((x,n)=>{if(n===st.qcm.a)x.classList.add('good');else if(n===j)x.classList.add('bad')});
+   $('#fq').innerHTML='<p>'+(ok?'✔ Bien vu ! ':'✘ Non. ')+(st.qcm.e||'')+'</p><button class="btn small" id="fGo">Continuer ▶</button>';speak((ok?'Bien vu. ':'Non. ')+(st.qcm.e||''));
+   $('#fGo').onclick=()=>{filmPlay=true;next()}})}
+ function next(){if(k<F.etapes.length-1){k++;draw();if(filmPlay)play()}else{filmStop();mark('film');box.querySelector('#scr').innerHTML='<div class="emo">🎉</div><h3>Fin du film</h3><p>Tu peux le revoir ou passer à l\'évaluation.</p><div class="btns" style="justify-content:center"><button class="btn small" id="fRe">Revoir</button><a class="btn alt small" href="#methode" style="text-decoration:none">L\'évaluation →</a></div>';$('#fRe').onclick=()=>{k=0;draw()}}}
+ function play(){const st=F.etapes[k];clearTimeout(filmT);if(st.qcm){speak('Question. '+st.qcm.q);filmPlay=false;const b=$('#fPlay');if(b)b.textContent='▶ Lecture';return}
+  const said=speak(st.titre+'. '+st.texte,()=>{if(filmPlay)filmT=setTimeout(next,700)});
+  if(!said)filmT=setTimeout(()=>{if(filmPlay)next()},6500)}
+ draw();})();
+
+// ================= MÉTHODE
+(function(){const m=D.methode,box=$('#t-methode');const ck=S('ck')||{};
+ let h='<h2>✍️ '+m.titre+'</h2><div class="card"><span class="lvl">Le sujet type</span><div class="big">'+m.sujet+'</div></div>'+
+ '<div class="card"><h3>La méthode pas à pas</h3><ol class="steps">'+m.etapes.map(e=>'<li>'+e+'</li>').join('')+'</ol></div>'+
+ '<div class="card"><h3>Compare deux réponses</h3><div class="weak"><b>✘ Trop faible :</b> '+m.faible+'<div class="muted">'+m.pourquoiFaible+'</div></div><div class="strong"><b>✔ Réussie :</b> '+m.fort+'</div></div>'+
+ (m.bareme?'<div class="card"><h3>Comment c\'est noté</h3>'+m.bareme+'</div>':'')+
+ '<div class="card check"><h3>Avant l\'évaluation, je vérifie que…</h3>'+D.checklist.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'" '+(ck[i]?'checked':'')+'><span>'+c+'</span></label>').join('')+'<p class="muted" id="ckn"></p></div>';
+ box.innerHTML=h;
+ function cnt(){const c=S('ck')||{};const n=Object.values(c).filter(Boolean).length;$('#ckn').textContent=n+' / '+D.checklist.length+' coché(s)';if(n===D.checklist.length)mark('methode')}
+ box.querySelectorAll('.check input').forEach(x=>x.onchange=()=>{const c=S('ck')||{};c[x.dataset.i]=x.checked;W('ck',c);cnt()});cnt();})();
+
+// ================= CHATBOT
+(function(){const box=$('#t-prof');
+ const KB=[];
+ (D.kb||[]).forEach(x=>KB.push(x));
+ D.notions.forEach(n=>KB.push({k:[n.mot].concat(n.k||[]),r:'📌 '+n.mot+' : '+n.def+(n.ex?'\nExemple : '+n.ex:'')+'\n\nAu '+D.examen+', une définition = définition + exemple précis.'}));
+ D.reperes.forEach(r=>KB.push({k:[r.date].concat(r.k||[]),r:'📅 '+r.date+' : '+r.texte}));
+ KB.push({k:['methode','evaluation','examen','controle','bac','note','bareme','sujet','comment reussir'],r:'✍️ Pour l\'évaluation : '+D.methode.etapes.map((e,i)=>(i+1)+') '+e.replace(/<[^>]+>/g,'')).join('\n')+'\n\nVa voir l\'onglet « L\'évaluation » pour un exemple de bonne réponse.'});
+ KB.push({k:['resume','resumer','tout','essentiel','retenir','reviser'],r:'📌 L\'essentiel :\n'+D.essentiel.map((e,i)=>(i+1)+'. '+e.titre).join('\n')+'\n\nDemande-moi un de ces points, ou tape « interroge-moi ».'});
+ KB.push({k:['piege','erreur','attention'],r:'⚠️ Les pièges :\n• '+D.pieges.map(p=>p.replace(/<[^>]+>/g,'')).join('\n• ')});
+ KB.forEach(e=>e.nk=e.k.map(norm).filter(Boolean));
+ let qmode=null,qcount=0,qgood=0;const POOL=shuffle(D.quiz);let qi=0;
+ const HELLO='Salut ! Je suis ton prof de révision pour « '+D.titre+' ». Pose-moi une question (ex. : « c\'est quoi '+D.notions[0].mot.toLowerCase()+' ? »), ou tape « interroge-moi » et je te pose des questions.\nJe ne fais pas tes devoirs à ta place, mais je t\'aide à les réussir 😉';
+ box.innerHTML='<h2>💬 Mon prof de révision</h2><div class="chat" id="chat"></div><div class="chips" id="chips"></div><div class="inrow"><input id="cin" placeholder="Écris ta question…" autocomplete="off"><button class="btn" id="csend">➤</button></div><p class="muted">Ce prof fonctionne sans internet ni compte : il connaît uniquement cette séquence. Pour une vraie question difficile, demande à ton professeur.</p>';
+ const chat=$('#chat');
+ function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=String(t).replace(/<[^>]+>/g,'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+ function chips(list){$('#chips').innerHTML=list.map(c=>'<button>'+esc(c)+'</button>').join('');$('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent))}
+ const BASE=['Interroge-moi','Résume la séquence','Comment réussir l\'évaluation ?'].concat(D.suggestions||[]);
+ function askQ(){const q=POOL[qi%POOL.length];qi++;qmode=q;add('❓ Question '+(qcount+1)+' : '+q.q.replace(/<[^>]+>/g,'')+'\n'+q.c.map((c,j)=>'ABCD'[j]+') '+c).join('\n'),'bot');chips(['A','B','C','D','Arrête'])}
+ function reply(t){const n=norm(t);
+  if(qmode){if(/^(arrete|stop|fin)/.test(n)){const r='OK, on arrête. Score : '+qgood+'/'+qcount+'.';qmode=null;add(r,'bot');chips(BASE);return}
+   const L=n.toUpperCase().trim().charAt(0);let j='ABCD'.indexOf(L);if(j<0){j=qmode.c.findIndex(c=>norm(c)===n)}
+   if(j<0&&n.length<=3){add('Réponds par A, B, C ou D (ou « arrête »).','bot');return}
+   if(j<0){qmode=null;add('(On sort du mode questions.)','bot');reply(t);return}
+   qcount++;const ok=j===qmode.a;if(ok)qgood++;add((ok?'✔ Juste ! ':'✘ Non, c\'était '+'ABCD'[qmode.a]+') '+qmode.c[qmode.a]+'. ')+(qmode.e||'')+'\nScore : '+qgood+'/'+qcount,'bot');if(qcount>=3)mark('prof');askQ();return}
+  if(/interroge|quiz|questionne|teste moi|pose moi/.test(n)){qcount=0;qgood=0;add('C\'est parti ! Réponds par A, B, C ou D.','bot');askQ();return}
+  if(/(fais|ecris|redige|donne).{0,25}(devoir|redaction|paragraphe|developpement|reponse a ma|exercice|dissertation|ma copie)/.test(n)){add('Je ne vais pas l\'écrire à ta place : c\'est toi qui seras noté(e) le jour J 😉\nPar contre je peux t\'aider : dis-moi ce que tu as déjà écrit, ou demande « comment réussir l\'évaluation ? » pour avoir la méthode.','bot');return}
+  if(/^(salut|bonjour|coucou|hello|wesh|yo)\b/.test(n)){add('Salut ! Que veux-tu réviser ?','bot');chips(BASE);return}
+  if(/merci/.test(n)){add('Avec plaisir ! Bon courage pour l\'évaluation 💪','bot');return}
+  const toks=n.split(' ');const hit=k=>{if(k.includes(' '))return (' '+n+' ').includes(' '+k+' ');return toks.some(t=>t===k||(k.length>=4&&t.startsWith(k)&&t.length<=k.length+2)||(t.length>=5&&k.startsWith(t)&&k.length<=t.length+2))};
+  let best=null,bs=0;KB.forEach(e=>{let s=0;e.nk.forEach(k=>{if(hit(k))s+=k.length});if(s>bs){bs=s;best=e}});
+  if(best&&bs>=3){add(best.r,'bot');mark('prof');return}
+  add('Je n\'ai pas compris, ou ce n\'est pas dans cette séquence 🤔\nEssaie avec un mot-clé : '+D.notions.slice(0,6).map(x=>x.mot).join(', ')+'…\nOu tape « interroge-moi ».','bot');chips(BASE)}
+ function send(t){t=String(t).trim();if(!t)return;add(t,'me');$('#cin').value='';setTimeout(()=>reply(t),250)}
+ $('#csend').onclick=()=>send($('#cin').value);$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')send($('#cin').value)});
+ add(HELLO,'bot');chips(BASE);})();
+route();
+</script>
+</body>
+</html>

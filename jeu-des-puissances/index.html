@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réviser : Le jeu des puissances depuis 1945</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--c:#1f3b5c;--a:#ffcf3f;--bg:#f6f3ec;--ink:#1d1d1f;--mut:#5d5a55;--card:#fff;--ok:#1f8a4c;--ko:#c0392b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+body.dys{font-size:19px;line-height:1.75;letter-spacing:.03em;word-spacing:.12em}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.15;margin:.2em 0 .4em}
+button{font:inherit;cursor:pointer}
+header.hero{background:var(--c);color:#fff;padding:18px 16px 14px}
+.hero .kick{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:1.65rem;margin:.25em 0}
+.hero .q{font-style:italic;opacity:.95}
+.hero .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pbar{flex:1;min-width:140px;height:10px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a);width:0;transition:width .4s}
+.chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:4px 10px;font-size:.85rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;overflow-x:auto;border-bottom:2px solid #e6e1d6;scrollbar-width:none}
+nav.tabs a{flex:0 0 auto;padding:12px 13px;text-decoration:none;color:var(--mut);font-weight:700;font-size:.92rem;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--c);border-color:var(--c)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 70px}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border-radius:14px;padding:14px 15px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{color:var(--c);font-size:1.1rem}
+.lvl{display:inline-block;background:var(--a);color:#222;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:4px}
+.big{font-size:1.05rem}
+.btn{background:var(--c);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--c);border:2px solid var(--c)}
+.btn.small{padding:6px 11px;font-size:.88rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notion{border-left:4px solid var(--a);padding:6px 10px;margin:8px 0;background:#fffbea;border-radius:0 8px 8px 0}
+.notion b{color:var(--c)}
+.notion .ex{color:var(--mut);font-size:.93rem}
+.tl{position:relative;margin:8px 0 0 10px;padding-left:18px;border-left:3px solid var(--c)}
+.tl div{position:relative;margin:0 0 12px}
+.tl div:before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--a);border:3px solid var(--c)}
+.tl b{font-family:Archivo,sans-serif;color:var(--c)}
+.pieges li{margin:4px 0}
+.fc{perspective:1000px;height:250px;margin:14px 0}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.12rem;overflow:auto}
+.fc .f{background:var(--c);color:#fff;font-family:Archivo,sans-serif;font-size:1.3rem}
+.fc .b{background:#fff;transform:rotateY(180deg);border:3px solid var(--c)}
+.muted{color:var(--mut);font-size:.9rem}
+.qz-top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.timer{height:12px;background:#e6e1d6;border-radius:9px;overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;background:var(--c);width:100%}
+.qz-q{background:#fff;border-radius:14px;padding:16px;font-size:1.15rem;font-weight:700;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.ans{border:0;border-radius:12px;color:#fff;padding:14px 10px;min-height:84px;font-weight:700;text-align:left;display:flex;gap:8px;align-items:center;font-size:.98rem}
+.ans svg{flex:0 0 22px}
+.a0{background:#d8334a}.a1{background:#2f6fd6}.a2{background:#c98a00}.a3{background:#2a9446}
+.ans.dim{opacity:.35}.ans.good{outline:5px solid #111;opacity:1}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:700}
+.fb.ok{background:#dff3e6;color:var(--ok)}.fb.ko{background:#fbe3e0;color:var(--ko)}
+.score{font-family:Archivo,sans-serif;font-size:2.4rem;color:var(--c);text-align:center}
+.film{background:#101820;color:#fff;border-radius:16px;overflow:hidden;position:relative}
+.film .scr{min-height:300px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.film .emo{font-size:3.4rem;animation:pop .6s ease}
+.film h3{color:var(--a);font-size:1.3rem;animation:up .6s ease}
+.film p{animation:up .9s ease;font-size:1.05rem}
+.film .bar{display:flex;gap:4px;padding:8px 12px;background:#0b1117}
+.film .bar i{flex:1;height:5px;border-radius:3px;background:#3a4652}.film .bar i.on{background:var(--a)}
+.film .ctl{display:flex;gap:8px;justify-content:center;padding:10px;background:#0b1117;flex-wrap:wrap}
+.film .ctl button{background:#25313d;color:#fff;border:0;border-radius:9px;padding:8px 13px}
+.film .qbox button{display:block;width:100%;margin:6px 0;background:#25313d;color:#fff;border:2px solid #3a4652;border-radius:10px;padding:10px;text-align:left}
+.film .qbox button.good{background:#1f8a4c;border-color:#1f8a4c}.film .qbox button.bad{background:#a83226;border-color:#a83226}
+.map{position:relative;background:#cfe3ef;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.map svg{display:block;width:100%;height:auto}
+@keyframes pop{0%{transform:scale(.2);opacity:0}80%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.weak{background:#fbe3e0;border-radius:10px;padding:10px 12px;margin:8px 0}
+.strong{background:#dff3e6;border-radius:10px;padding:10px 12px;margin:8px 0}
+.weak b{color:var(--ko)}.strong b{color:var(--ok)}
+ol.steps li{margin:6px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eee}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.chat{background:#fff;border-radius:14px;padding:10px;height:56vh;min-height:320px;overflow-y:auto;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;margin:6px 0;white-space:pre-line}
+.msg.bot{background:#eef2f7;border-bottom-left-radius:4px}
+.msg.me{background:var(--c);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{background:#fff;border:2px solid var(--c);color:var(--c);border-radius:99px;padding:5px 11px;font-size:.88rem;font-weight:700}
+.inrow{display:flex;gap:8px;margin-top:8px}
+.inrow input{flex:1;font:inherit;padding:11px;border-radius:10px;border:2px solid #cfc8b8}
+.dl a{display:inline-block;margin:4px 8px 4px 0;color:var(--c);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kick" id="kick"></div>
+  <h1 id="titre"></h1>
+  <div class="q" id="pb"></div>
+  <div class="row"><div class="pbar"><i id="pbar"></i></div><span class="chip" id="ptxt">0 %</span>
+  <button class="chip" id="dys" aria-pressed="false">Lecture facilitée</button></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#essentiel" data-t="essentiel">📌 L'essentiel</a>
+  <a href="#cartes" data-t="cartes">🃏 Cartes</a>
+  <a href="#quiz" data-t="quiz">⚡ Quiz chrono</a>
+  <a href="#film" data-t="film">🎬 Film animé</a>
+  <a href="#methode" data-t="methode">✍️ L'évaluation</a>
+  <a href="#prof" data-t="prof">💬 Mon prof</a>
+</nav>
+<main>
+<section class="tab" id="t-essentiel"></section>
+<section class="tab" id="t-cartes"></section>
+<section class="tab" id="t-quiz"></section>
+<section class="tab" id="t-film"></section>
+<section class="tab" id="t-methode"></section>
+<section class="tab" id="t-prof"></section>
+</main>
+<footer>LP des Canuts · Vaulx-en-Velin · appli de révision gratuite, sans compte. Tes progrès restent sur ton téléphone.</footer>
+<script>
+const D={"slug": "jeu-des-puissances", "classe": "Terminale Bac Pro AGORA", "niveau": "Tle", "matiere": "Histoire", "sequence": "Séquence 1", "titre": "Le jeu des puissances depuis 1945", "question": "Qui domine le monde depuis 1945, et comment ?", "couleur": "#8a1c1c", "accent": "#ffcf3f", "examen": "bac", "evaluation": "Évaluation au <b>format du bac<\/b> : <b>Partie A<\/b> = repères (dates) et notions (définition + exemple) ; <b>Partie B<\/b> = présenter un document (le discours de Truman, 12 mars 1947), l'expliquer, puis <b>justifier<\/b> une affirmation avec trois exemples datés.", "essentiel": [{"titre": "1945 : deux superpuissances et l'ONU", "texte": "Après deux guerres mondiales, l'<b>ONU<\/b> est créée (Charte de San Francisco, <b>26 juin 1945<\/b>) pour <b>maintenir la paix<\/b>. Deux <b>superpuissances<\/b> dominent : les <b>États-Unis<\/b> (démocratie, capitalisme, bombe atomique) et l'<b>URSS<\/b> (régime communiste, économie planifiée, première armée terrestre)."}, {"titre": "La guerre froide (1947-1991)", "texte": "Affrontement entre les États-Unis et l'URSS <b>sans guerre directe entre eux<\/b>, à cause de la peur de l'arme nucléaire. Mais il y a des crises et des guerres ailleurs (« chaudes ») : <b>Corée, 1950-1953<\/b>. En 1947, Truman annonce qu'il faut « soutenir les peuples libres » : <b>plan Marshall<\/b>. L'Europe est coupée par le <b>rideau de fer<\/b>."}, {"titre": "Berlin, symbole de la guerre froide", "texte": "<b>Blocus<\/b> de Berlin-Ouest par l'URSS (<b>1948-1949<\/b>) : les Américains répondent par un <b>pont aérien<\/b>, pas par une attaque. Construction du <b>mur<\/b> le <b>13 août 1961<\/b> pour empêcher les habitants de l'Est de fuir à l'Ouest. <b>Chute du mur<\/b> le <b>9 novembre 1989<\/b> : la fin de la guerre froide approche."}, {"titre": "Cuba, octobre 1962 : au bord de la guerre nucléaire", "texte": "L'URSS de <b>Khrouchtchev<\/b> installe des missiles nucléaires à Cuba (environ 150 km des États-Unis). <b>Kennedy<\/b> annonce une « quarantaine » (blocus) le <b>22 octobre<\/b>. Le <b>28 octobre<\/b>, Khrouchtchev retire les missiles contre la promesse de ne pas envahir Cuba. C'est l'<b>équilibre de la terreur<\/b> ; en 1963 : le <b>téléphone rouge<\/b>."}, {"titre": "Décolonisations et Tiers-monde", "texte": "<b>Décolonisation<\/b> : les colonies deviennent indépendantes. <b>Inde, 1947<\/b> : plutôt pacifique, avec la non-violence de <b>Gandhi<\/b> (mais partition avec le Pakistan). <b>Algérie<\/b> : guerre menée par le <b>FLN<\/b> de <b>1954 à 1962<\/b>, accords d'<b>Évian<\/b>. À <b>Bandung (1955)<\/b>, les nouveaux États refusent de choisir un bloc : naissance du <b>Tiers-monde<\/b> et du non-alignement."}, {"titre": "Depuis 1991 : un monde multipolaire", "texte": "En <b>1991<\/b>, l'URSS disparaît : les États-Unis deviennent une <b>hyperpuissance<\/b>. Bush promettait en 1990 un « nouvel ordre mondial ». Mais depuis les attentats du <b>11 septembre 2001<\/b>, leur domination est contestée : guerres d'Afghanistan et d'Irak, <b>Chine<\/b> 2e économie mondiale, <b>Russie<\/b> qui envahit l'<b>Ukraine en 2022<\/b>. Le monde devient <b>multipolaire<\/b>."}], "reperesTitre": "Les repères à connaître (dates du bac en gras)", "reperes": [{"date": "1945", "texte": "Création de l'ONU (Charte de San Francisco, 26 juin).", "k": ["onu", "san francisco"]}, {"date": "1947", "texte": "Discours de Truman (12 mars), plan Marshall ; indépendance de l'Inde ; début de la guerre froide.", "k": ["truman", "marshall", "inde"]}, {"date": "1948-1949", "texte": "Blocus de Berlin et pont aérien.", "k": ["blocus", "pont aerien"]}, {"date": "1950-1953", "texte": "Guerre de Corée.", "k": ["coree"]}, {"date": "1954-1962", "texte": "Guerre d'Algérie ; accords d'Évian (1962).", "k": ["algerie", "evian", "fln"]}, {"date": "1955", "texte": "Conférence de Bandung : naissance du Tiers-monde.", "k": ["bandung", "tiers monde"]}, {"date": "1961", "texte": "Construction du mur de Berlin (13 août).", "k": ["mur", "construction"]}, {"date": "1962", "texte": "Crise de Cuba (22-28 octobre).", "k": ["cuba", "missiles", "kennedy", "khrouchtchev"]}, {"date": "1989", "texte": "Chute du mur de Berlin (9 novembre).", "k": ["chute"]}, {"date": "1991", "texte": "Fin de l'URSS, fin de la guerre froide.", "k": ["fin de l urss", "fin de la guerre froide"]}, {"date": "2001", "texte": "Attentats du 11 septembre aux États-Unis.", "k": ["11 septembre", "attentat", "terrorisme"]}, {"date": "2022", "texte": "Invasion de l'Ukraine par la Russie.", "k": ["ukraine", "russie"]}], "notions": [{"mot": "Superpuissance", "def": "État qui domine dans tous les domaines à la fois (militaire, économique, politique, culturel).", "ex": "les États-Unis, seuls à posséder la bombe atomique en 1945.", "k": ["superpuissance", "puissance"]}, {"mot": "Guerre froide", "def": "affrontement entre les États-Unis et l'URSS de 1947 à 1991, sans guerre directe entre eux.", "ex": "la crise de Cuba en 1962.", "k": ["guerre froide", "froide"]}, {"mot": "Rideau de fer", "def": "frontière qui coupe l'Europe en deux blocs (Ouest et Est).", "ex": "« De Stettin dans la Baltique jusqu'à Trieste dans l'Adriatique » (Churchill, 1946).", "k": ["rideau de fer", "churchill"]}, {"mot": "Bloc", "def": "ensemble de pays alliés autour d'une superpuissance.", "ex": "le bloc de l'Est autour de l'URSS.", "k": ["bloc", "blocs"]}, {"mot": "Équilibre de la terreur", "def": "chaque camp a l'arme nucléaire : une guerre détruirait les deux, donc ils évitent l'affrontement direct.", "ex": "en 1962, la crise de Cuba se règle par la négociation.", "k": ["equilibre de la terreur", "dissuasion", "nucleaire", "terreur"]}, {"mot": "Décolonisation", "def": "accès à l'indépendance d'une colonie.", "ex": "l'Inde en 1947, par la non-violence de Gandhi.", "k": ["decolonisation", "colonie", "independance", "gandhi"]}, {"mot": "Tiers-monde", "def": "pays nouvellement indépendants et pauvres qui refusent de choisir entre les deux blocs (non-alignement).", "ex": "la conférence de Bandung en 1955.", "k": ["tiers monde", "non alignement", "non aligne"]}, {"mot": "Hyperpuissance", "def": "seule superpuissance qui domine le monde sans rival.", "ex": "les États-Unis après 1991.", "k": ["hyperpuissance"]}, {"mot": "Monde multipolaire", "def": "monde où plusieurs puissances se partagent l'influence.", "ex": "États-Unis, Chine, Russie, Union européenne, Inde.", "k": ["multipolaire", "chine"]}, {"mot": "ONU", "def": "Organisation des Nations unies, créée en 1945 pour maintenir la paix.", "ex": "Charte de San Francisco, 26 juin 1945.", "k": ["onu", "nations unies"]}], "citations": [{"c": "« préserver les générations futures du fléau de la guerre »", "s": "Charte des Nations unies, 1945 : but de l'ONU."}, {"c": "« De Stettin dans la Baltique jusqu'à Trieste dans l'Adriatique, un rideau de fer… »", "s": "Churchill, 1946 : l'Europe coupée en deux."}, {"c": "« deux modes de vie » / « soutenir les peuples libres »", "s": "Truman, 12 mars 1947 : le monde se divise en deux blocs ; les États-Unis veulent contenir le communisme."}, {"c": "« une stricte quarantaine » / « une riposte totale contre l'Union soviétique »", "s": "Kennedy, 22 octobre 1962 : blocus de Cuba et dissuasion nucléaire."}, {"c": "« un nouvel ordre mondial »", "s": "Bush, 11 septembre 1990 : promesse d'un monde de paix… onze ans avant les attentats."}], "citationsTitre": "Les citations des documents", "pieges": ["Dire que le mur a été construit « pendant la guerre » : il date de <b>1961<\/b>, pendant la guerre <b>froide<\/b>.", "Croire que les États-Unis et l'URSS se sont fait la guerre directement : <b>jamais<\/b> (équilibre de la terreur).", "Confondre <b>construction<\/b> du mur (1961) et <b>chute<\/b> du mur (1989).", "Écrire que les États-Unis ont « gagné la guerre contre Cuba » : la crise se règle par la <b>négociation<\/b>.", "Définition sans exemple : au bac, toujours <b>définition + exemple précis et daté<\/b>.", "Présenter un document sans <b>nature, auteur, date, contexte<\/b>."], "cartes": [{"q": "Pourquoi la guerre est-elle « froide » ?", "r": "Les deux grands ne s'affrontent jamais directement (peur du nucléaire), mais il y a des guerres « chaudes » ailleurs (Corée)."}, {"q": "Présenter un document : les 4 éléments", "r": "Nature, auteur, date, contexte."}, {"q": "Comment s'est réglée la crise de Cuba ?", "r": "Par la négociation : Khrouchtchev retire les missiles (28 octobre 1962) contre la promesse américaine de ne pas envahir Cuba."}, {"q": "Deux chemins vers l'indépendance", "r": "Inde 1947 : plutôt pacifique (Gandhi). Algérie 1954-1962 : guerre (FLN), accords d'Évian."}, {"q": "Qui conteste la domination américaine depuis 2001 ?", "r": "Le terrorisme, la Chine (économie), la Russie (armée, énergie) ; l'UE et l'Inde comptent aussi."}], "quiz": [{"q": "En quelle année l'ONU est-elle créée ?", "c": ["1945", "1918", "1961", "1991"], "a": 0, "e": "Charte de San Francisco, 26 juin 1945."}, {"q": "Les deux superpuissances en 1945 sont…", "c": ["États-Unis et URSS", "France et Royaume-Uni", "Chine et Japon", "Allemagne et URSS"], "a": 0, "e": "Deux modèles opposés."}, {"q": "La guerre froide dure de…", "c": ["1947 à 1991", "1939 à 1945", "1914 à 1918", "1989 à 2001"], "a": 0, "e": "Du discours de Truman à la fin de l'URSS."}, {"q": "Pourquoi les deux grands ne se font-ils pas la guerre directement ?", "c": ["Par peur de l'arme nucléaire", "Ils sont alliés", "L'ONU l'interdit", "Ils sont trop loin"], "a": 0, "e": "C'est l'équilibre de la terreur."}, {"q": "Le mur de Berlin est construit en…", "c": ["1961", "1945", "1989", "1948"], "a": 0, "e": "Le 13 août 1961."}, {"q": "Le mur de Berlin tombe le…", "c": ["9 novembre 1989", "13 août 1961", "11 septembre 2001", "26 juin 1945"], "a": 0, "e": "La fin de la guerre froide approche."}, {"q": "Réponse américaine au blocus de Berlin (1948-1949) ?", "c": ["Un pont aérien", "Une attaque", "Une bombe atomique", "Rien"], "a": 0, "e": "Ravitailler Berlin-Ouest par avion."}, {"q": "Crise de Cuba : président américain ?", "c": ["Kennedy", "Truman", "Bush", "Roosevelt"], "a": 0, "e": "Face à Khrouchtchev (URSS)."}, {"q": "Comment se termine la crise de Cuba ?", "c": ["URSS retire ses missiles", "Guerre nucléaire", "Invasion de Cuba", "Cuba rejoint les États-Unis"], "a": 0, "e": "Le 28 octobre 1962, par la négociation."}, {"q": "Le « téléphone rouge » est installé en…", "c": ["1963", "1945", "1989", "2001"], "a": 0, "e": "Pour éviter une nouvelle crise."}, {"q": "L'Inde devient indépendante en…", "c": ["1947", "1962", "1955", "1991"], "a": 0, "e": "Avec la non-violence de Gandhi."}, {"q": "La guerre d'Algérie dure de…", "c": ["1954 à 1962", "1939 à 1945", "1947 à 1991", "1950 à 1953"], "a": 0, "e": "Accords d'Évian en 1962."}, {"q": "Bandung (1955) marque la naissance…", "c": ["du Tiers-monde", "de l'ONU", "de l'OTAN", "de l'Union européenne"], "a": 0, "e": "Les nouveaux États refusent de choisir un bloc."}, {"q": "Après 1991, les États-Unis sont…", "c": ["une hyperpuissance", "une colonie", "un pays du Tiers-monde", "alliés de l'URSS"], "a": 0, "e": "L'URSS a disparu."}, {"q": "Quel événement de 2001 conteste la puissance américaine ?", "c": ["Les attentats du 11 septembre", "La chute du mur", "La crise de Cuba", "Le plan Marshall"], "a": 0, "e": "Le terrorisme frappe les États-Unis sur leur sol."}, {"q": "Un monde « multipolaire », c'est…", "c": ["plusieurs puissances qui comptent", "un seul pays domine", "deux blocs", "aucune puissance"], "a": 0, "e": "États-Unis, Chine, Russie, UE, Inde…"}, {"q": "Qui prononce le discours des « deux modes de vie » en 1947 ?", "c": ["Truman", "Staline", "Churchill", "Gandhi"], "a": 0, "e": "Le 12 mars 1947, devant le Congrès."}, {"q": "Le « rideau de fer » sépare…", "c": ["l'Europe de l'Ouest et l'Europe de l'Est", "les deux Corées", "l'Inde et le Pakistan", "Cuba et les États-Unis"], "a": 0, "e": "« De Stettin à Trieste » (Churchill)."}], "film": {"titre": "1945-2022 : le jeu des puissances en 10 scènes", "etapes": [{"emo": "🕊️", "titre": "1945 : plus jamais ça", "texte": "Après deux guerres mondiales, 50 pays signent la Charte des Nations unies à San Francisco, le 26 juin 1945. Le but de l'ONU : préserver la paix."}, {"emo": "🇺🇸🇷🇺", "titre": "Deux géants face à face", "texte": "Les États-Unis, démocratie capitaliste, ont la bombe atomique. L'URSS, communiste, a la première armée terrestre et contrôle l'Europe de l'Est. Ce sont les deux superpuissances."}, {"emo": "🧱", "titre": "Un rideau de fer coupe l'Europe", "texte": "En 1947, Truman annonce deux modes de vie opposés : c'est le début de la guerre froide. En 1948, l'URSS bloque Berlin-Ouest : les Américains répondent par un pont aérien."}, {"qcm": {"q": "Pourquoi parle-t-on de guerre « froide » ?", "c": ["Les deux grands ne se battent jamais directement", "Elle a lieu en hiver", "Elle se passe en Russie"], "a": 0, "e": "La peur du nucléaire empêche l'affrontement direct ; les guerres ont lieu ailleurs, comme en Corée."}}, {"emo": "🚧", "titre": "13 août 1961 : un mur en une nuit", "texte": "Pour empêcher les Allemands de l'Est de fuir à l'Ouest, un mur coupe Berlin en deux. Des soldats armés le surveillent."}, {"emo": "🚀", "titre": "Octobre 1962 : treize jours de peur", "texte": "Des missiles soviétiques sont installés à Cuba, à 150 kilomètres des États-Unis. Kennedy annonce une quarantaine le 22 octobre. Le 28, Khrouchtchev retire les missiles : c'est l'équilibre de la terreur."}, {"qcm": {"q": "Comment se règle la crise de Cuba ?", "c": ["Par la négociation", "Par une guerre nucléaire", "Par l'invasion de Cuba"], "a": 0, "e": "Retrait des missiles contre la promesse de ne pas envahir Cuba, puis le téléphone rouge en 1963."}}, {"emo": "✊", "titre": "Les peuples colonisés se libèrent", "texte": "L'Inde devient indépendante en 1947 grâce à la non-violence de Gandhi. En Algérie, la guerre dure de 1954 à 1962. À Bandung, en 1955, les nouveaux États refusent de choisir un camp : c'est le Tiers-monde."}, {"emo": "🎉", "titre": "9 novembre 1989 : le mur tombe", "texte": "Les Berlinois franchissent le mur. En 1991, l'URSS disparaît : la guerre froide est finie. Les États-Unis restent seuls au sommet : une hyperpuissance."}, {"qcm": {"q": "Depuis 2001, la domination américaine est…", "c": ["contestée", "totale", "terminée"], "a": 0, "e": "Terrorisme, montée de la Chine, retour de la Russie."}}, {"emo": "🌐", "titre": "Aujourd'hui : un monde multipolaire", "texte": "Attentats du 11 septembre 2001, guerres d'Afghanistan et d'Irak, Chine deuxième économie mondiale, invasion de l'Ukraine par la Russie en 2022 : plusieurs puissances se disputent désormais le monde."}]}, "methode": {"titre": "Réussir l'épreuve d'histoire", "sujet": "Partie B : « Présentez le document (discours de Truman, 12 mars 1947), expliquez la phrase soulignée, puis justifiez l'affirmation : “Pendant la guerre froide, l'affrontement entre les deux grands reste indirect.” »", "etapes": ["Partie A : chaque <b>date<\/b> juste rapporte des points ; chaque <b>définition<\/b> = définition + <b>exemple précis et daté<\/b>.", "Présenter le document : <b>nature<\/b> (discours), <b>auteur<\/b> (Truman, président des États-Unis), <b>date<\/b> (12 mars 1947), <b>contexte<\/b> (début de la guerre froide).", "Expliquer : je reformule avec mes mots et j'utilise une <b>notion<\/b> (deux blocs, guerre froide).", "Justifier : <b>trois exemples datés<\/b> (blocus de Berlin 1948-1949 et pont aérien, guerre de Corée 1950-1953, crise de Cuba 1962).", "J'explique le <b>pourquoi<\/b> : l'arme nucléaire rend la guerre directe trop dangereuse (équilibre de la terreur)."], "faible": "Les États-Unis et l'URSS se détestaient mais ne se sont pas fait la guerre. Par exemple il y a eu le mur de Berlin.", "pourquoiFaible": "Un seul exemple, sans date ; pas d'explication du « pourquoi » (nucléaire) ; vocabulaire vague.", "fort": "Pendant la guerre froide (1947-1991), les États-Unis et l'URSS ne s'affrontent jamais directement. Lors du blocus de Berlin (1948-1949), les Américains répondent par un pont aérien et non par une attaque. En Corée (1950-1953), ils combattent la Corée du Nord, soutenue par l'URSS et la Chine, mais pas l'URSS elle-même. En octobre 1962, la crise de Cuba se règle par la négociation : Khrouchtchev retire ses missiles. L'affrontement reste indirect car l'arme nucléaire rendrait une guerre directe catastrophique pour les deux camps : c'est l'équilibre de la terreur.", "bareme": "Partie A : 0,5 par date ; 1 par définition + 1 par exemple. Partie B : présentation 2 ; explication 2 ; justification 4 (trois exemples datés, explication de la dissuasion, organisation)."}, "checklist": ["Je connais les dates : 1945, 1947, 1955, 1961, 1962, 1989, 1991, 2001.", "Je sais définir superpuissance, guerre froide, décolonisation, Tiers-monde, multipolaire, avec un exemple.", "Je sais raconter Berlin : blocus, mur, chute.", "Je sais raconter la crise de Cuba : acteurs, dates, issue.", "Je connais deux exemples de décolonisation (Inde, Algérie).", "Je sais présenter un document : nature, auteur, date, contexte.", "Je sais justifier avec trois exemples datés."], "kb": [{"k": ["froide", "pourquoi froide", "jamais directement", "indirect"], "r": "🧊 « Froide » car les deux grands ne se battent jamais directement : l'arme nucléaire rendrait la guerre catastrophique (équilibre de la terreur). Mais la guerre est « chaude » ailleurs : Corée (1950-1953)."}, {"k": ["berlin"], "r": "🧱 Berlin, symbole de la guerre froide :\n• 1948-1949 : blocus de Berlin-Ouest par l'URSS, pont aérien américain.\n• 13 août 1961 : construction du mur.\n• 9 novembre 1989 : chute du mur."}, {"k": ["presenter", "presentation", "document", "nature"], "r": "📄 Présenter un document : nature (discours, photo, carte…), auteur, date, contexte. Ex. : discours du président américain Truman devant le Congrès, le 12 mars 1947, au début de la guerre froide."}, {"k": ["justifier", "justification", "affirmation", "partie b"], "r": "✅ Justifier une affirmation : je dis si elle est juste, puis je donne 3 exemples datés (blocus de Berlin 1948-1949, Corée 1950-1953, Cuba 1962) et j'explique le pourquoi (équilibre de la terreur)."}, {"k": ["quarantaine"], "r": "🚢 Kennedy parle de « quarantaine » plutôt que de « blocus », car un blocus est considéré comme un acte de guerre."}, {"k": ["bush", "nouvel ordre"], "r": "🌍 Bush, 11 septembre 1990 : il promet « un nouvel ordre mondial » de paix. Ironie : onze ans plus tard jour pour jour, les attentats du 11 septembre 2001."}, {"k": ["truman", "deux modes de vie", "1947"], "r": "🎙️ Truman, 12 mars 1947, devant le Congrès : le monde se divise entre « deux modes de vie » (démocratie libérale et capitalisme / communisme). Les États-Unis vont « soutenir les peuples libres » : plan Marshall, endiguement du communisme."}], "suggestions": ["Pourquoi « froide » ?", "La crise de Cuba", "Comment présenter un document ?"], "autotest": [{"q": "Date de création de l'ONU et but ?", "r": "1945, maintenir la paix."}, {"q": "Définis « guerre froide » avec un exemple.", "r": "Affrontement USA-URSS (1947-1991) sans guerre directe ; ex. : crise de Cuba 1962."}, {"q": "Dates du mur de Berlin ?", "r": "Construit le 13 août 1961, tombé le 9 novembre 1989."}, {"q": "Acteurs et issue de la crise de Cuba ?", "r": "Kennedy / Khrouchtchev ; retrait des missiles le 28 octobre 1962."}, {"q": "Définis « décolonisation » avec un exemple.", "r": "Accès à l'indépendance d'une colonie ; ex. : Inde, 1947."}, {"q": "Pourquoi un monde multipolaire depuis 2001 ?", "r": "Terrorisme, montée de la Chine, retour de la Russie."}]};
+const P=D.slug+'-';
+const S=k=>{try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}};
+const W=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+document.documentElement.style.setProperty('--c',D.couleur);
+document.documentElement.style.setProperty('--a',D.accent||'#ffcf3f');
+$('#kick').textContent=D.classe+' · '+D.matiere+' · '+D.sequence;
+$('#titre').textContent=D.titre;$('#pb').textContent='« '+D.question+' »';
+// ---- progression
+const STEPS=['essentiel','cartes','quiz','film','methode','prof'];
+function mark(k){const d=S('done')||{};if(!d[k]){d[k]=1;W('done',d)}prog()}
+function prog(){const d=S('done')||{};const n=STEPS.filter(k=>d[k]).length;const p=Math.round(100*n/STEPS.length);$('#pbar').style.width=p+'%';$('#ptxt').textContent=p+' %'}
+prog();
+// ---- dys
+function setDys(on){document.body.classList.toggle('dys',on);$('#dys').setAttribute('aria-pressed',on);W('dys',on)}
+$('#dys').onclick=()=>setDys(!document.body.classList.contains('dys'));setDys(!!S('dys'));
+// ---- voix
+let voix=null;
+function speak(t,end){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,''));u.lang='fr-FR';u.rate=.98;
+ if(!voix){voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}if(voix)u.voice=voix;if(end)u.onend=end;speechSynthesis.speak(u);return true}catch(e){return false}}
+try{speechSynthesis.onvoiceschanged=()=>{voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null}}catch(e){}
+// ---- routing
+function route(){const t=(location.hash||'#essentiel').slice(1);const ok=STEPS.includes(t)?t:'essentiel';
+ document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+ok));
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok));
+ try{speechSynthesis.cancel()}catch(e){}if(ok!=='film')filmStop();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+// ================= ESSENTIEL
+(function(){let h='<div class="card"><span class="lvl">Ton évaluation</span><div>'+D.evaluation+'</div>'+
+ '<div class="dl muted" style="margin-top:8px">📄 <a href="'+D.slug+'-fiche.pdf" download>Fiche de révision (PDF)</a><a href="'+D.slug+'-fiche.docx" download>Fiche (Word)</a></div></div>';
+ h+='<h2>À retenir en '+D.essentiel.length+' points</h2>';
+ D.essentiel.forEach((b,i)=>{h+='<div class="card"><span class="lvl">'+(i+1)+'</span><h3>'+b.titre+'</h3><div>'+b.texte+'</div><div class="btns"><button class="btn alt small" data-say="'+i+'">🔊 Écouter</button></div></div>'});
+ h+='<h2>'+(D.reperesTitre||'Les repères')+'</h2><div class="card"><div class="tl">'+D.reperes.map(r=>'<div><b>'+r.date+'</b> — '+r.texte+'</div>').join('')+'</div></div>';
+ h+='<h2>Les mots à savoir définir</h2><div class="card">'+D.notions.map(n=>'<div class="notion"><b>'+n.mot+'</b> : '+n.def+(n.ex?'<div class="ex">Exemple : '+n.ex+'</div>':'')+'</div>').join('')+'</div>';
+ if(D.citations&&D.citations.length)h+='<h2>'+(D.citationsTitre||'Les citations-preuves')+'</h2><div class="card">'+D.citations.map(c=>'<div class="notion"><b>'+c.c+'</b><div class="ex">'+c.s+'</div></div>').join('')+'</div>';
+ h+='<h2>⚠️ Les pièges</h2><div class="card"><ul class="pieges">'+D.pieges.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>';
+ h+='<div class="btns"><button class="btn" id="essOk">J\'ai tout relu ✔</button><a class="btn alt" href="#cartes" style="text-decoration:none">Passer aux cartes →</a></div>';
+ $('#t-essentiel').innerHTML=h;
+ $('#t-essentiel').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const x=D.essentiel[+b.dataset.say];speak(x.titre+'. '+x.texte)}});
+ $('#essOk').onclick=()=>{mark('essentiel');$('#essOk').textContent='Bravo, c\'est noté ✔'};
+})();
+
+// ================= CARTES
+const CARDS=D.notions.map(n=>({q:n.mot,r:n.def+(n.ex?'<br><span class="muted">Ex. : '+n.ex+'</span>':'')})).concat(D.cartes||[]);
+(function(){const box=$('#t-cartes');let cur=0,seen=0;
+ function pick(){const w=S('w')||{};let tot=0;const ws=CARDS.map((c,i)=>{const v=(w[i]||2);tot+=v;return v});let r=Math.random()*tot;for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0&&i!==cur)return i}return (cur+1)%CARDS.length}
+ function show(){const c=CARDS[cur];box.querySelector('.fc').classList.remove('flip');box.querySelector('.f').innerHTML=c.q;box.querySelector('.b').innerHTML=c.r;box.querySelector('#fcn').textContent=(seen)+' cartes vues · '+CARDS.length+' dans le paquet'}
+ function rate(ok){const w=S('w')||{};w[cur]=Math.max(1,Math.min(6,(w[cur]||2)+(ok?-1:2)));W('w',w);seen++;if(seen>=8)mark('cartes');cur=pick();show()}
+ box.innerHTML='<h2>Cartes mémoire</h2><p class="muted">Lis la question, réponds dans ta tête, puis touche la carte pour la retourner. Les cartes que tu rates reviennent plus souvent.</p>'+
+ '<div class="fc"><div class="in"><div class="f"></div><div class="b"></div></div></div>'+
+ '<div class="btns"><button class="btn" id="fcOk" style="background:var(--ok)">Je savais 👍</button><button class="btn" id="fcKo" style="background:var(--ko)">À revoir 🔁</button><button class="btn alt" id="fcSay">🔊</button></div><p class="muted" id="fcn"></p>';
+ cur=Math.floor(Math.random()*CARDS.length);
+ box.querySelector('.fc').onclick=()=>box.querySelector('.fc').classList.toggle('flip');
+ $('#fcOk').onclick=()=>rate(true);$('#fcKo').onclick=()=>rate(false);
+ $('#fcSay').onclick=()=>{const c=CARDS[cur];speak(box.querySelector('.fc').classList.contains('flip')?c.r:c.q)};
+ show();})();
+
+// ================= QUIZ CHRONO
+const SH=['<svg viewBox="0 0 20 20"><polygon points="10,2 19,18 1,18" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><polygon points="10,1 19,10 10,19 1,10" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fff"/></svg>','<svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="#fff"/></svg>'];
+(function(){const box=$('#t-quiz');let L=[],i=0,pts=0,streak=0,errs=[],tm=null,t0=0,lim=20,locked=false;
+ function home(){const best=S('best')||0;box.innerHTML='<h2>⚡ Quiz chrono</h2><div class="card big">10 questions tirées au hasard parmi '+D.quiz.length+'. Plus tu réponds vite <b>et juste</b>, plus tu gagnes de points (1000 max par question). Une série de bonnes réponses donne un bonus.<p>🏆 Ton record : <b>'+best+'</b> points</p><button class="btn" id="qzGo">C\'est parti !</button></div>'+
+  '<p class="muted">En classe, ton prof peut lancer le même quiz sur grand écran.</p>';$('#qzGo').onclick=start}
+ function start(){L=shuffle(D.quiz).slice(0,10);i=0;pts=0;streak=0;errs=[];ask()}
+ function ask(){locked=false;const q=L[i];lim=q.t||20;const order=shuffle([0,1,2,3].slice(0,q.c.length));
+  box.innerHTML='<div class="qz-top"><span>Question '+(i+1)+'/'+L.length+'</span><span>'+pts+' pts'+(streak>1?' · 🔥'+streak:'')+'</span></div><div class="timer"><i id="tbar"></i></div><div class="qz-q">'+q.q+'</div><div class="grid4">'+
+  order.map((k,n)=>'<button class="ans a'+n+'" data-k="'+k+'">'+SH[n]+'<span>'+q.c[k]+'</span></button>').join('')+'</div><div id="qfb"></div>';
+  t0=Date.now();clearInterval(tm);tm=setInterval(()=>{const e=(Date.now()-t0)/1000;const b=$('#tbar');if(b)b.style.width=Math.max(0,100-100*e/lim)+'%';if(e>=lim){answer(-1)}},100);
+  box.querySelectorAll('.ans').forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+ function answer(k){if(locked)return;locked=true;clearInterval(tm);const q=L[i];const e=(Date.now()-t0)/1000;const ok=k===q.a;
+  box.querySelectorAll('.ans').forEach(b=>{const kk=+b.dataset.k;b.classList.add(kk===q.a?'good':'dim')});
+  let g=0;if(ok){streak++;g=Math.round(1000*(1-Math.min(e,lim)/lim/2))+(streak>=3?100:0);pts+=g}else{streak=0;errs.push(q)}
+  $('#qfb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'">'+(ok?'✔ Juste ! +'+g+' pts':(k<0?'⏱ Temps écoulé !':'✘ Raté.'))+'<div style="font-weight:400;color:#222;margin-top:4px">'+(q.e||'')+'</div></div><div class="btns"><button class="btn" id="qNext">'+(i+1<L.length?'Question suivante →':'Voir mon score')+'</button></div>';
+  $('#qNext').onclick=()=>{i++;i<L.length?ask():end()}}
+ function end(){const best=S('best')||0;if(pts>best)W('best',pts);mark('quiz');const n=L.length-errs.length;
+  box.innerHTML='<h2>Résultat</h2><div class="card"><div class="score">'+pts+' pts</div><p style="text-align:center">'+n+' bonnes réponses sur '+L.length+(pts>best?' · 🏆 Nouveau record !':'')+'</p></div>'+
+  (errs.length?'<h3>À revoir</h3>'+errs.map(q=>'<div class="card"><b>'+q.q+'</b><br>✔ '+q.c[q.a]+'<div class="muted">'+(q.e||'')+'</div></div>').join(''):'<div class="card">Aucune erreur, c\'est parfait 👏</div>')+
+  '<div class="btns"><button class="btn" id="qzR">Rejouer</button><a class="btn alt" href="#film" style="text-decoration:none">Voir le film animé →</a></div>';$('#qzR').onclick=start}
+ home();})();
+
+// ================= FILM ANIMÉ
+let filmT=null,filmPlay=false;
+function filmStop(){filmPlay=false;clearTimeout(filmT);try{speechSynthesis.cancel()}catch(e){}const b=document.getElementById('fPlay');if(b)b.textContent='▶ Lecture'}
+(function(){const F=D.film,box=$('#t-film');let k=0,answered={};
+ const M=D.carte;
+ function mapSvg(upto){if(!M)return'';const [x0,y0,w,h]=M.vb;
+  let s='<div class="map"><svg viewBox="'+x0+' '+y0+' '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#cfe3ef"/><image href="world-land.png" x="-180" y="-90" width="360" height="180" preserveAspectRatio="none"/>';
+  const pts=M.points;
+  for(let j=1;j<pts.length&&j<=upto;j++){const a=pts[j-1],b=pts[j];const path=(b.via||[]).concat([[b.lon,b.lat]]);let d='M'+a.lon+' '+(-a.lat);path.forEach(p=>d+=' L'+p[0]+' '+(-p[1]));
+   s+='<path d="'+d+'" fill="none" stroke="'+(b.col||'#c0392b')+'" stroke-width="'+(w/180)+'" stroke-dasharray="'+(b.mode==='mer'?w/90+' '+w/180:'none')+'" stroke-linecap="round"/>'}
+  pts.forEach((p,j)=>{if(j>upto)return;const on=j===upto;s+='<circle cx="'+p.lon+'" cy="'+(-p.lat)+'" r="'+(w/(on?70:110))+'" fill="'+(on?'#ffcf3f':'#1d1d1f')+'" stroke="#1d1d1f" stroke-width="'+(w/400)+'"/>';
+   s+='<text x="'+(p.lon+(p.dx||1.2)*w/100)+'" y="'+(-p.lat+(p.dy||0.8)*w/100)+'" font-size="'+(w/(on?34:44))+'" font-family="Archivo,sans-serif" font-weight="800" fill="#1d1d1f" '+(p.anchor?'text-anchor="'+p.anchor+'"':'')+' paint-order="stroke" stroke="#fff" stroke-width="'+(w/300)+'">'+p.nom+'</text>'});
+  return s+'</svg></div>'}
+ function lastPt(){for(let j=k;j>=0;j--){if(F.etapes[j].pt!==undefined)return F.etapes[j].pt}return -1}
+ function draw(){const st=F.etapes[k];
+  let h='<h2>🎬 '+F.titre+'</h2><p class="muted">Un film en '+F.etapes.length+' scènes, lu à voix haute. Il s\'arrête pour te poser des questions. Monte le son 🔊</p>'+mapSvg(lastPt())+'<div class="film"><div class="bar">'+F.etapes.map((x,j)=>'<i class="'+(j<=k?'on':'')+'"></i>').join('')+'</div><div class="scr" id="scr">';
+  if(st.qcm){const q=st.qcm;h+='<div class="emo">❓</div><h3>Pause question</h3><p>'+q.q+'</p><div class="qbox">'+q.c.map((c,j)=>'<button data-j="'+j+'">'+c+'</button>').join('')+'</div><div id="fq"></div>'}
+  else h+='<div class="emo">'+st.emo+'</div><h3>'+st.titre+'</h3><p>'+st.texte+'</p>';
+  h+='</div><div class="ctl"><button id="fPrev">⏮</button><button id="fPlay">'+(filmPlay?'⏸ Pause':'▶ Lecture')+'</button><button id="fNext">⏭</button></div></div>';
+  box.innerHTML=h;
+  $('#fPrev').onclick=()=>{filmStop();if(k>0){k--;draw()}};
+  $('#fNext').onclick=()=>{filmStop();next()};
+  $('#fPlay').onclick=()=>{if(filmPlay){filmStop()}else{filmPlay=true;$('#fPlay').textContent='⏸ Pause';play()}};
+  if(st.qcm)box.querySelectorAll('.qbox button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===st.qcm.a;box.querySelectorAll('.qbox button').forEach((x,n)=>{if(n===st.qcm.a)x.classList.add('good');else if(n===j)x.classList.add('bad')});
+   $('#fq').innerHTML='<p>'+(ok?'✔ Bien vu ! ':'✘ Non. ')+(st.qcm.e||'')+'</p><button class="btn small" id="fGo">Continuer ▶</button>';speak((ok?'Bien vu. ':'Non. ')+(st.qcm.e||''));
+   $('#fGo').onclick=()=>{filmPlay=true;next()}})}
+ function next(){if(k<F.etapes.length-1){k++;draw();if(filmPlay)play()}else{filmStop();mark('film');box.querySelector('#scr').innerHTML='<div class="emo">🎉</div><h3>Fin du film</h3><p>Tu peux le revoir ou passer à l\'évaluation.</p><div class="btns" style="justify-content:center"><button class="btn small" id="fRe">Revoir</button><a class="btn alt small" href="#methode" style="text-decoration:none">L\'évaluation →</a></div>';$('#fRe').onclick=()=>{k=0;draw()}}}
+ function play(){const st=F.etapes[k];clearTimeout(filmT);if(st.qcm){speak('Question. '+st.qcm.q);filmPlay=false;const b=$('#fPlay');if(b)b.textContent='▶ Lecture';return}
+  const said=speak(st.titre+'. '+st.texte,()=>{if(filmPlay)filmT=setTimeout(next,700)});
+  if(!said)filmT=setTimeout(()=>{if(filmPlay)next()},6500)}
+ draw();})();
+
+// ================= MÉTHODE
+(function(){const m=D.methode,box=$('#t-methode');const ck=S('ck')||{};
+ let h='<h2>✍️ '+m.titre+'</h2><div class="card"><span class="lvl">Le sujet type</span><div class="big">'+m.sujet+'</div></div>'+
+ '<div class="card"><h3>La méthode pas à pas</h3><ol class="steps">'+m.etapes.map(e=>'<li>'+e+'</li>').join('')+'</ol></div>'+
+ '<div class="card"><h3>Compare deux réponses</h3><div class="weak"><b>✘ Trop faible :</b> '+m.faible+'<div class="muted">'+m.pourquoiFaible+'</div></div><div class="strong"><b>✔ Réussie :</b> '+m.fort+'</div></div>'+
+ (m.bareme?'<div class="card"><h3>Comment c\'est noté</h3>'+m.bareme+'</div>':'')+
+ '<div class="card check"><h3>Avant l\'évaluation, je vérifie que…</h3>'+D.checklist.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'" '+(ck[i]?'checked':'')+'><span>'+c+'</span></label>').join('')+'<p class="muted" id="ckn"></p></div>';
+ box.innerHTML=h;
+ function cnt(){const c=S('ck')||{};const n=Object.values(c).filter(Boolean).length;$('#ckn').textContent=n+' / '+D.checklist.length+' coché(s)';if(n===D.checklist.length)mark('methode')}
+ box.querySelectorAll('.check input').forEach(x=>x.onchange=()=>{const c=S('ck')||{};c[x.dataset.i]=x.checked;W('ck',c);cnt()});cnt();})();
+
+// ================= CHATBOT
+(function(){const box=$('#t-prof');
+ const KB=[];
+ (D.kb||[]).forEach(x=>KB.push(x));
+ D.notions.forEach(n=>KB.push({k:[n.mot].concat(n.k||[]),r:'📌 '+n.mot+' : '+n.def+(n.ex?'\nExemple : '+n.ex:'')+'\n\nAu '+D.examen+', une définition = définition + exemple précis.'}));
+ D.reperes.forEach(r=>KB.push({k:[r.date].concat(r.k||[]),r:'📅 '+r.date+' : '+r.texte}));
+ KB.push({k:['methode','evaluation','examen','controle','bac','note','bareme','sujet','comment reussir'],r:'✍️ Pour l\'évaluation : '+D.methode.etapes.map((e,i)=>(i+1)+') '+e.replace(/<[^>]+>/g,'')).join('\n')+'\n\nVa voir l\'onglet « L\'évaluation » pour un exemple de bonne réponse.'});
+ KB.push({k:['resume','resumer','tout','essentiel','retenir','reviser'],r:'📌 L\'essentiel :\n'+D.essentiel.map((e,i)=>(i+1)+'. '+e.titre).join('\n')+'\n\nDemande-moi un de ces points, ou tape « interroge-moi ».'});
+ KB.push({k:['piege','erreur','attention'],r:'⚠️ Les pièges :\n• '+D.pieges.map(p=>p.replace(/<[^>]+>/g,'')).join('\n• ')});
+ KB.forEach(e=>e.nk=e.k.map(norm).filter(Boolean));
+ let qmode=null,qcount=0,qgood=0;const POOL=shuffle(D.quiz);let qi=0;
+ const HELLO='Salut ! Je suis ton prof de révision pour « '+D.titre+' ». Pose-moi une question (ex. : « c\'est quoi '+D.notions[0].mot.toLowerCase()+' ? »), ou tape « interroge-moi » et je te pose des questions.\nJe ne fais pas tes devoirs à ta place, mais je t\'aide à les réussir 😉';
+ box.innerHTML='<h2>💬 Mon prof de révision</h2><div class="chat" id="chat"></div><div class="chips" id="chips"></div><div class="inrow"><input id="cin" placeholder="Écris ta question…" autocomplete="off"><button class="btn" id="csend">➤</button></div><p class="muted">Ce prof fonctionne sans internet ni compte : il connaît uniquement cette séquence. Pour une vraie question difficile, demande à ton professeur.</p>';
+ const chat=$('#chat');
+ function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=String(t).replace(/<[^>]+>/g,'');chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+ function chips(list){$('#chips').innerHTML=list.map(c=>'<button>'+esc(c)+'</button>').join('');$('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent))}
+ const BASE=['Interroge-moi','Résume la séquence','Comment réussir l\'évaluation ?'].concat(D.suggestions||[]);
+ function askQ(){const q=POOL[qi%POOL.length];qi++;qmode=q;add('❓ Question '+(qcount+1)+' : '+q.q.replace(/<[^>]+>/g,'')+'\n'+q.c.map((c,j)=>'ABCD'[j]+') '+c).join('\n'),'bot');chips(['A','B','C','D','Arrête'])}
+ function reply(t){const n=norm(t);
+  if(qmode){if(/^(arrete|stop|fin)/.test(n)){const r='OK, on arrête. Score : '+qgood+'/'+qcount+'.';qmode=null;add(r,'bot');chips(BASE);return}
+   const L=n.toUpperCase().trim().charAt(0);let j='ABCD'.indexOf(L);if(j<0){j=qmode.c.findIndex(c=>norm(c)===n)}
+   if(j<0&&n.length<=3){add('Réponds par A, B, C ou D (ou « arrête »).','bot');return}
+   if(j<0){qmode=null;add('(On sort du mode questions.)','bot');reply(t);return}
+   qcount++;const ok=j===qmode.a;if(ok)qgood++;add((ok?'✔ Juste ! ':'✘ Non, c\'était '+'ABCD'[qmode.a]+') '+qmode.c[qmode.a]+'. ')+(qmode.e||'')+'\nScore : '+qgood+'/'+qcount,'bot');if(qcount>=3)mark('prof');askQ();return}
+  if(/interroge|quiz|questionne|teste moi|pose moi/.test(n)){qcount=0;qgood=0;add('C\'est parti ! Réponds par A, B, C ou D.','bot');askQ();return}
+  if(/(fais|ecris|redige|donne).{0,25}(devoir|redaction|paragraphe|developpement|reponse a ma|exercice|dissertation|ma copie)/.test(n)){add('Je ne vais pas l\'écrire à ta place : c\'est toi qui seras noté(e) le jour J 😉\nPar contre je peux t\'aider : dis-moi ce que tu as déjà écrit, ou demande « comment réussir l\'évaluation ? » pour avoir la méthode.','bot');return}
+  if(/^(salut|bonjour|coucou|hello|wesh|yo)\b/.test(n)){add('Salut ! Que veux-tu réviser ?','bot');chips(BASE);return}
+  if(/merci/.test(n)){add('Avec plaisir ! Bon courage pour l\'évaluation 💪','bot');return}
+  const toks=n.split(' ');const hit=k=>{if(k.includes(' '))return (' '+n+' ').includes(' '+k+' ');return toks.some(t=>t===k||(k.length>=4&&t.startsWith(k)&&t.length<=k.length+2)||(t.length>=5&&k.startsWith(t)&&k.length<=t.length+2))};
+  let best=null,bs=0;KB.forEach(e=>{let s=0;e.nk.forEach(k=>{if(hit(k))s+=k.length});if(s>bs){bs=s;best=e}});
+  if(best&&bs>=3){add(best.r,'bot');mark('prof');return}
+  add('Je n\'ai pas compris, ou ce n\'est pas dans cette séquence 🤔\nEssaie avec un mot-clé : '+D.notions.slice(0,6).map(x=>x.mot).join(', ')+'…\nOu tape « interroge-moi ».','bot');chips(BASE)}
+ function send(t){t=String(t).trim();if(!t)return;add(t,'me');$('#cin').value='';setTimeout(()=>reply(t),250)}
+ $('#csend').onclick=()=>send($('#cin').value);$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')send($('#cin').value)});
+ add(HELLO,'bot');chips(BASE);})();
+route();
+</script>
+</body>
+</html>
