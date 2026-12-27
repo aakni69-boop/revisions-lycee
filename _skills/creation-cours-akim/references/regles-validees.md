@@ -1,4 +1,6 @@
-# Règles validées : origine et date
+# Règles observées dans le Drive : origine et date
+
+> **Statut** : ces règles ont été relevées dans la Fiche classes et le Journal des améliorations. Beaucoup ont été appliquées par l'assistant en mode autonome, sans validation explicite d'Akim après lecture. Elles passent après la section 3 du SKILL.md : la consigne actuelle, puis le dernier choix du projet. Par exemple, « ne plus poser de question » est remplacé par la section 6 du skill : poser une question seulement si elle change réellement le cours.
 
 Cette liste vient de la « Fiche classes 2026-2027 », du « Journal des améliorations » et du « Journal du chef de chantier ». Quand deux règles se contredisent, **la plus récente l'emporte**. Les règles dépassées sont listées à la fin, pour ne pas les réappliquer par erreur.
 
