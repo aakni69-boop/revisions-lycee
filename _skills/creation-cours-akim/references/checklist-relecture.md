@@ -43,3 +43,21 @@ Toujours signaler :
 - les images non téléchargées ;
 - les variantes d'édition (chapitres, paroles de chansons) ;
 - ce qui n'a pas été fait et pourquoi.
+
+## Côté Bloom (repris du skill v3)
+
+- [ ] Chaque question a son niveau noté dans le tableau Bloom du dossier professeur.
+- [ ] La séance a au moins une question de niveau 4 ou plus.
+- [ ] Sur la séquence, au moins 50 % des questions sont de niveaux 4 à 6 (mise en route non comptée).
+- [ ] L'objectif, les activités et le ticket ou la petite évaluation sont au même niveau.
+- [ ] Le test anti-facilité est passé sur chaque question.
+- [ ] Au CAP, la version simple garde le même niveau de Bloom que la version standard.
+- [ ] Le Défi bonus est de niveau 5 ou 6.
+- [ ] Les questions hautes ont un étayage : amorce, exemple, critères.
+
+## Mise en page (repris du skill v3)
+
+- [ ] La largeur des colonnes des tableaux est fixée dans le fichier : sinon Word et LibreOffice les rétrécissent.
+- [ ] Chaque ligne numérotée tient sur une ligne imprimée : environ 85 caractères pour 16 cm en Calibri 11.
+- [ ] Les numéros de ligne du corrigé visent le mot cité lui-même, et ils ont été vérifiés sur le PDF.
+- [ ] La fiche élève a un nombre de pages pair, pour l'impression recto verso.
